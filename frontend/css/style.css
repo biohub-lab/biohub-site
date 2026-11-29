@@ -1,3 +1,9 @@
+/* ==========================================================
+   BioHub - style.css (versão unificada)
+   Base: seu CSS (variáveis, cabeçalho, notícias)
+   Do colega: card do início, barra de números, botões do card
+   Mistura dos dois: encontros e rodapé
+   ========================================================== */
 
 :root {
     --lilas-rosa: #FBCBF2;
@@ -1185,7 +1191,7 @@ a:focus-visible {
         cursor: pointer;
     }
 
-    /* O cabeçalho tradicional dá lugar à barra inferior do app. */
+    /* No celular, substitui o menu tradicional pela navegação inferior. */
     .cabecalho {
         position: static;
         display: block;
@@ -1200,33 +1206,28 @@ a:focus-visible {
         display: none;
     }
 
-    .menu {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 200;
-    width: 100%;
-
-    padding: 0.45rem 0.35rem
-        calc(0.45rem + env(safe-area-inset-bottom));
-
-    /* Degradê com as cores do BioHub */
-    background: linear-gradient(
-        110deg,
-        #005856,
-        #341539
-    );
-
-    border-top: 2px solid #4CAF50;
-
-    box-shadow: 0 -8px 25px rgba(35, 20, 45, 0.18);
-
-    backdrop-filter: blur(14px);
-}
+    /* Mantém o menu de desktop separado e mostra o menu mobile. */
+    .menu-desktop {
+        display: none;
     }
 
-    .menu ul {
+    .menu-mobile {
+        display: block;
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 200;
+        width: 100%;
+        padding: 0.45rem 0.35rem
+            calc(0.45rem + env(safe-area-inset-bottom));
+        background: linear-gradient(110deg, #005856, #341539);
+        border-top: 2px solid #4CAF50;
+        box-shadow: 0 -8px 25px rgba(35, 20, 45, 0.18);
+        backdrop-filter: blur(14px);
+    }
+
+    .menu-mobile ul {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         align-items: center;
@@ -1234,11 +1235,11 @@ a:focus-visible {
         width: 100%;
     }
 
-    .menu li {
+    .menu-mobile li {
         min-width: 0;
     }
 
-    .menu a {
+    .menu-mobile a {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1253,42 +1254,21 @@ a:focus-visible {
         white-space: nowrap;
     }
 
-    .icone-menu {
+    .menu-mobile .icone-menu {
         display: block;
         font-size: 1.2rem;
         line-height: 1;
     }
 
-    .menu a[aria-current="page"] {
+    .menu-mobile a[aria-current="page"] {
         background: rgba(255, 255, 255, 0.16);
         color: #A8E6CF;
         font-weight: 700;
     }
 
-    .menu a:hover {
+    .menu-mobile a:hover {
         background: rgba(255, 255, 255, 0.10);
     }
-    .menu-mobile a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    color: #F1EEF8;
-    font-size: 0.75rem;
-    padding: 0.4rem 0.15rem;
-    border-radius: 10px;
-}
-
-.menu-mobile .icone-menu {
-    font-size: 1.2rem;
-}
-
-.menu-mobile a[aria-current="page"] {
-    color: #A8E6CF;
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.16);
-}
 
     /* Ajustes de espaçamento para a tela estreita. */
     .hero {
@@ -1399,15 +1379,15 @@ a:focus-visible {
     .rodape-links {
         gap: 0.7rem 1rem;
     }
-
+}
 
 /* Em celulares muito estreitos, evita que os rótulos da navegação se espremam. */
 @media (max-width: 360px) {
-    .menu a {
+    .menu-mobile a {
         font-size: 0.59rem;
     }
 
-    .icone-menu {
+    .menu-mobile .icone-menu {
         font-size: 1.1rem;
     }
 
