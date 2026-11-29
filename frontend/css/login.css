@@ -116,6 +116,32 @@ button {
     font-weight: 600;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--purple-muted);
+    border-radius: 999px;
+    color: var(--purple-deep);
+    background: var(--white);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 180ms ease, border-color 180ms ease;
+}
+
+.back-link:hover {
+    border-color: var(--purple);
+    background: var(--lavender-pale);
+}
+
 .login-page {
     display: flex;
     flex-direction: column;
@@ -582,5 +608,129 @@ button:focus-visible {
         min-height: 38px;
         padding: 0.45rem 0.75rem;
         font-size: 0.78rem;
+    }
+}
+
+
+/* Barra inferior compartilhada com o restante do BioHub no celular */
+.area-mobile-nav {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    body:has(.area-mobile-nav) {
+        padding-bottom: calc(5.4rem + env(safe-area-inset-bottom));
+    }
+
+    .area-mobile-nav {
+        position: fixed;
+        z-index: 300;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: .15rem;
+        padding: .4rem .35rem calc(.4rem + env(safe-area-inset-bottom));
+        border-top: 2px solid #4CAF50;
+        background: linear-gradient(110deg, #005856, #341539);
+        box-shadow: 0 -8px 25px rgba(35, 20, 45, .18);
+        backdrop-filter: blur(14px);
+    }
+
+    .area-mobile-nav a {
+        display: flex;
+        min-width: 0;
+        min-height: 48px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .18rem;
+        padding: .3rem .05rem;
+        border-radius: 12px;
+        color: #F1EEF8;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .area-mobile-nav a > span {
+        font-size: 1.2rem;
+        line-height: 1;
+    }
+
+    .area-mobile-nav small {
+        font: 600 .64rem/1.1 Inter, sans-serif;
+    }
+
+    .area-mobile-nav a[aria-current="page"] {
+        color: #A8E6CF;
+        background: rgba(255, 255, 255, .16);
+    }
+
+    /* A navegação inferior substitui os links de retorno no celular. */
+    .site-header .header-user > a,
+    .site-header .back-link {
+        display: none;
+    }
+
+    .login-page {
+        min-height: auto;
+        padding: .85rem .8rem 1rem;
+    }
+
+    .login-card {
+        border-radius: 20px;
+    }
+
+    .login-card::before {
+        height: 5px;
+    }
+
+    .card-heading {
+        gap: .3rem;
+        padding: 1rem 1.1rem 0;
+    }
+
+    .lock-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+    }
+
+    .lock-badge svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .eyebrow {
+        margin-top: .25rem;
+        font-size: .64rem;
+    }
+
+    .card-heading h1 {
+        font-size: 1.8rem;
+    }
+
+    .intro {
+        font-size: .82rem;
+        line-height: 1.35;
+    }
+
+    #login-form {
+        gap: .75rem;
+        padding: 1rem 1.1rem 1.15rem;
+    }
+
+    #login-form .field {
+        gap: .35rem;
+    }
+
+    #login-form .field input {
+        min-height: 46px;
+        padding: .65rem .8rem;
+    }
+
+    .card-footer {
+        padding: .8rem 1.1rem 1rem;
     }
 }

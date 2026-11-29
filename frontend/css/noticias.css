@@ -739,6 +739,30 @@
 }
 
 @media (max-width: 600px) {
+    /* Cabeçalho mais limpo no celular: o título fica em primeiro plano. */
+    .noticias-abertura .sobretitulo {
+        display: none;
+    }
+
+    .noticias-abertura {
+        padding-top: .15rem;
+        padding-bottom: 1rem;
+        gap: .35rem;
+    }
+
+    .noticias-abertura h1 {
+        font-size: clamp(2.15rem, 9.5vw, 2.75rem);
+        line-height: 1.05;
+        margin-bottom: .35rem;
+    }
+
+    .noticias-abertura-texto > p:last-child {
+        max-width: 34ch;
+        font-size: .72rem;
+        line-height: 1.4;
+        margin-top: .25rem;
+    }
+
     .pagina-noticias {
         padding-bottom: 5.5rem;
     }

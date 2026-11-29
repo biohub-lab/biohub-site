@@ -74,3 +74,42 @@ dialog .dlg-acoes { display: flex; gap: 0.6rem; justify-content: flex-end; }
     .area-page { padding: 1.5rem 1rem 2rem; }
     .area-card { padding: 1.25rem; }
 }
+
+
+@media (max-width: 600px) {
+    body:has(.area-mobile-nav) {
+        padding-bottom: calc(5.4rem + env(safe-area-inset-bottom));
+    }
+
+    .area-page {
+        padding: .85rem .8rem 1rem;
+    }
+
+    .area-card {
+        padding: 1rem;
+        margin-bottom: .8rem;
+        border-radius: 18px;
+    }
+
+    .area-card h1,
+    .area-card h2 {
+        margin-top: 0;
+        margin-bottom: .45rem;
+        font-size: 1.35rem;
+    }
+
+    .area-card .area-sub {
+        margin-bottom: .65rem;
+        font-size: .82rem;
+        line-height: 1.4;
+    }
+
+    .area-card .btn {
+        min-height: 40px;
+        padding: .5rem 1rem;
+    }
+
+    .site-header .header-user {
+        gap: .35rem;
+    }
+}
