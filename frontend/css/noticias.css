@@ -943,3 +943,14 @@
         font-size: .58rem;
     }
 }
+
+/* Mensagem exibida quando a busca não encontra notícias */
+.sem-resultados {
+    margin: 24px 0;
+    padding: 18px 20px;
+    border: 1px solid rgba(52, 21, 57, 0.12);
+    border-radius: 14px;
+    color: #341539;
+    background: rgba(219, 184, 227, 0.16);
+    font-size: 0.95rem;
+}
