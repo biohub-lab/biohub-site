@@ -3,9 +3,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notícias-BioHub</title>
+    <meta name="description" content="Notícias sobre biotecnologia, ciência, saúde e comunidade acadêmica no BioHub.">
+    <title>Notícias | BioHub - Liga Acadêmica de Biotecnologia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/noticias.css">
 </head>
-<body>
-    
+
+<body class="pagina-noticias" id="topo">
+
+    <div class="faixa-superior">
+        <span class="ponto-verde" aria-hidden="true"></span>
+        <strong>BioHub</strong>
+        <span class="nome-faixa">Liga Acadêmica de Biotecnologia</span>
+    </div>
+
+    <form class="busca-mobile" role="search" action="noticias.html" method="get">
+        <label class="busca-campo">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16 16 4 4"></path>
+            </svg>
+            <input type="search" name="q" placeholder="Pesquisar notícias..." aria-label="Pesquisar notícias">
+        </label>
+        <button class="busca-filtro" type="submit" aria-label="Pesquisar">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16 16 4 4"></path>
+            </svg>
+        </button>
+    </form>
+
+    <header class="cabecalho">
+        <a href="index.html" class="logo" aria-label="BioHub, ir para o início">
+            <img src="img/Logo Oficial - BioHub.jpeg" alt="" class="logo-img">
+            <span class="logo-nome">BioHub</span>
+        </a>
+
+        <nav class="menu menu-desktop" aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="noticias.html" aria-current="page">Notícias</a></li>
+                <li><a href="artigos.html">Artigos</a></li>
+                <li><a href="encontros.html">Encontros</a></li>
+            </ul>
+        </nav>
+
+        <nav class="menu menu-mobile" aria-label="Menu mobile">
+            <ul>
+                <li><a href="index.html"><span class="icone-menu" aria-hidden="true">⌂</span><span>Início</span></a></li>
+                <li><a href="noticias.html" aria-current="page"><span class="icone-menu" aria-hidden="true">▤</span><span>Notícias</span></a></li>
+                <li><a href="artigos.html"><span class="icone-menu" aria-hidden="true">▧</span><span>Artigos</span></a></li>
+                <li><a href="encontros.html"><span class="icone-menu" aria-hidden="true">◷</span><span>Encontros</span></a></li>
+                <li><a href="area-da-liga.html"><span class="icone-menu" aria-hidden="true">♙</span><span>Liga</span></a></li>
+            </ul>
+        </nav>
+
+        <a href="area-da-liga.html" class="botao-area-liga">Área da Liga &rarr;</a>
+    </header>
+
+    <main class="conteudo-noticias">
+
+        <section class="noticias-abertura" aria-labelledby="titulo-pagina-noticias">
+            <div class="noticias-abertura-texto">
+                <p class="sobretitulo">Informação que transforma</p>
+                <h1 id="titulo-pagina-noticias">Notícias <em>BioHub</em></h1>
+                <p>Acompanhe as novidades da ciência, da biotecnologia e da nossa comunidade acadêmica.</p>
+            </div>
+
+            <form class="noticias-busca-desktop" role="search" action="noticias.html" method="get">
+                <label for="campo-busca-noticias">Encontre uma notícia</label>
+                <div class="noticias-busca-campo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m16 16 4 4"></path>
+                    </svg>
+                    <input id="campo-busca-noticias" type="search" name="q" placeholder="Pesquisar por assunto...">
+                    <button type="submit">Buscar</button>
+                </div>
+            </form>
+        </section>
+
+        <nav class="noticias-categorias" aria-label="Categorias de notícias">
+            <span class="categorias-titulo">Explore:</span>
+            <a class="categoria-link ativa" href="noticias.html">Todas</a>
+            <a class="categoria-link" href="noticias.html?categoria=biotecnologia">Biotecnologia</a>
+            <a class="categoria-link" href="noticias.html?categoria=saude">Saúde</a>
+            <a class="categoria-link" href="noticias.html?categoria=pesquisa">Pesquisa</a>
+            <a class="categoria-link" href="noticias.html?categoria=universidade">Universidade</a>
+            <a class="categoria-link" href="noticias.html?categoria=eventos">Eventos</a>
+            <a class="categoria-link" href="noticias.html?categoria=liga">Liga</a>
+        </nav>
+
+        <section class="noticia-destaque" aria-labelledby="titulo-destaque">
+            <div class="noticia-destaque-imagem">
+                <!-- Troque pelo arquivo de imagem da matéria principal -->
+                <img src="img/noticia-destaque.jpg" alt="Pesquisadora trabalhando em um laboratório de biotecnologia"
+                     onerror="this.style.display='none'">
+                <span class="selo-destaque">Destaque</span>
+            </div>
+
+            <div class="noticia-destaque-conteudo">
+                <div class="noticia-identificacao">
+                    <span class="categoria categoria-pesquisa">Pesquisa</span>
+                    <span class="noticia-tempo">5 min de leitura</span>
+                </div>
+                <p class="noticia-editoria">CIÊNCIA &amp; INOVAÇÃO</p>
+                <h2 id="titulo-destaque">Avanços da biotecnologia abrem novos caminhos para a pesquisa e a saúde</h2>
+                <p class="noticia-resumo">Conheça algumas das áreas de pesquisa que estão impulsionando novas descobertas e ampliando as possibilidades da ciência.</p>
+                <div class="noticia-rodape-destaque">
+                    <time datetime="2026-11-20">20 nov 2026</time>
+                    <a href="#" class="link-leitura">Leia a matéria <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+        </section>
+
+        <div class="noticias-corpo">
+            <section class="noticias-listagem" aria-labelledby="titulo-ultimas-noticias">
+                <div class="noticias-titulo-secao">
+                    <div>
+                        <p class="sobretitulo">Fique por dentro</p>
+                        <h2 id="titulo-ultimas-noticias">Últimas notícias</h2>
+                    </div>
+                    <span class="atualizacao-noticias"><span></span> Atualizações</span>
+                </div>
+
+                <div class="noticias-lista">
+
+                    <article class="noticia-item">
+                        <a href="#" class="noticia-item-imagem">
+                            <img src="img/noticia-congresso.jpg" alt="Auditório durante evento acadêmico" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <div class="noticia-identificacao">
+                                <span class="categoria categoria-eventos">Eventos</span>
+                                <span class="noticia-tempo">4 min de leitura</span>
+                            </div>
+                            <h3><a href="#">Inscrições abertas para o III Congresso de Biomedicina</a></h3>
+                            <p>Estudantes e pesquisadores podem participar do encontro e acompanhar a programação científica.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-10-10">10 out 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item">
+                        <a href="#" class="noticia-item-imagem">
+                            <img src="img/noticia-laboratorio.jpg" alt="Pesquisador realizando análise em laboratório" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <div class="noticia-identificacao">
+                                <span class="categoria categoria-pesquisa">Pesquisa</span>
+                                <span class="noticia-tempo">3 min de leitura</span>
+                            </div>
+                            <h3><a href="#">Novas tecnologias ampliam possibilidades no diagnóstico laboratorial</a></h3>
+                            <p>Ferramentas modernas ajudam a tornar análises mais precisas e fortalecem a pesquisa biomédica.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-10-08">08 out 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item">
+                        <a href="#" class="noticia-item-imagem">
+                            <img src="img/noticia-universidade.jpg" alt="Estudantes em espaço de estudo universitário" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <div class="noticia-identificacao">
+                                <span class="categoria categoria-universidade">Universidade</span>
+                                <span class="noticia-tempo">2 min de leitura</span>
+                            </div>
+                            <h3><a href="#">Nova sala de estudos colaborativos é inaugurada no campus</a></h3>
+                            <p>O espaço busca incentivar a troca de conhecimento e a integração entre estudantes.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-10-08">08 out 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item">
+                        <a href="#" class="noticia-item-imagem">
+                            <img src="img/noticia-liga.jpg" alt="Estudante utilizando micropipeta em laboratório" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <div class="noticia-identificacao">
+                                <span class="categoria categoria-liga">Liga acadêmica</span>
+                                <span class="noticia-tempo">3 min de leitura</span>
+                            </div>
+                            <h3><a href="#">BioHub divulga resultado do processo seletivo para novos membros</a></h3>
+                            <p>Confira as informações sobre a seleção e os próximos passos para os novos integrantes.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-09-15">15 set 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <nav class="paginacao-noticias" aria-label="Paginação das notícias">
+                    <a href="#" class="pagina-seta desativada" aria-label="Página anterior">&larr;</a>
+                    <a href="#" class="pagina-numero atual" aria-current="page">1</a>
+                    <a href="#" class="pagina-numero">2</a>
+                    <a href="#" class="pagina-numero">3</a>
+                    <span class="pagina-reticencias">...</span>
+                    <a href="#" class="pagina-numero">8</a>
+                    <a href="#" class="pagina-seta" aria-label="Próxima página">&rarr;</a>
+                </nav>
+            </section>
+
+            <aside class="noticias-lateral" aria-label="Mais informações">
+                <section class="painel-mais-lidas">
+                    <div class="lateral-titulo">
+                        <span class="lateral-indicador"></span>
+                        <h2>Mais lidas</h2>
+                    </div>
+
+                    <ol class="mais-lidas-lista">
+                        <li>
+                            <span class="mais-lidas-numero">01</span>
+                            <div>
+                                <a href="#">O que é biotecnologia e como ela está presente no nosso dia a dia?</a>
+                                <span>Biotecnologia · 6 min</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="mais-lidas-numero">02</span>
+                            <div>
+                                <a href="#">Pesquisa científica: por onde começar na graduação?</a>
+                                <span>Universidade · 4 min</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="mais-lidas-numero">03</span>
+                            <div>
+                                <a href="#">A importância dos biomarcadores para a medicina</a>
+                                <span>Saúde · 5 min</span>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section class="painel-sobre">
+                    <p class="sobretitulo">Conheça a iniciativa</p>
+                    <h2>Ciência que conecta.</h2>
+                    <p>O BioHub aproxima estudantes, pesquisas e oportunidades para fortalecer a comunidade acadêmica de Biotecnologia.</p>
+                    <a href="area-da-liga.html">Conheça a Liga <span aria-hidden="true">&rarr;</span></a>
+                    <div class="sobre-detalhes" aria-hidden="true"><span></span><span></span><span></span></div>
+                </section>
+
+                <section class="painel-editoria">
+                    <h2>Explore o BioHub</h2>
+                    <a href="artigos.html">Artigos científicos <span>&rarr;</span></a>
+                    <a href="encontros.html">Próximos encontros <span>&rarr;</span></a>
+                    <a href="area-da-liga.html">Área da Liga <span>&rarr;</span></a>
+                </section>
+            </aside>
+        </div>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-topo">
+            <div class="rodape-marca">
+                <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia" class="rodape-logo">
+                <div>
+                    <p class="rodape-titulo">BioHub</p>
+                    <p>Liga Acadêmica de Biotecnologia &middot; UniALFA</p>
+                    <p>email-exemplo@biohub.com &middot; @lab-unialfa</p>
+                </div>
+            </div>
+            <p class="rodape-descricao">Ciência que conecta, conhecimento que transforma. Um espaço para compartilhar descobertas e fortalecer a comunidade acadêmica.</p>
+        </div>
+
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="index.html">Início</a>
+            <a href="noticias.html">Notícias</a>
+            <a href="artigos.html">Artigos</a>
+            <a href="encontros.html">Encontros</a>
+        </nav>
+
+        <div class="rodape-final">
+            <p class="direitos">&copy; 2026 Projeto BioHub &middot; Todos os Direitos Reservados</p>
+            <a href="#topo" class="voltar-topo">Voltar ao topo &uarr;</a>
+        </div>
+    </footer>
+
 </body>
 </html>
