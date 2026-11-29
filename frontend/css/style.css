@@ -321,7 +321,14 @@ a:focus-visible {
     background-color: var(--verde-medio);
     transform: translateY(-1px);
 }
+.menu-mobile {
+    display: none;
+}
 
+/* Menu desktop visível por padrão */
+.menu-desktop {
+    display: block;
+}
 
 /* ---------- Início: fundo em degradê (seu) + card (do colega) ---------- */
 
@@ -1267,6 +1274,27 @@ a:focus-visible {
     .menu a:hover {
         background: rgba(255, 255, 255, 0.10);
     }
+    .menu-mobile a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #F1EEF8;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.15rem;
+    border-radius: 10px;
+}
+
+.menu-mobile .icone-menu {
+    font-size: 1.2rem;
+}
+
+.menu-mobile a[aria-current="page"] {
+    color: #A8E6CF;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+}
 
     /* Ajustes de espaçamento para a tela estreita. */
     .hero {
