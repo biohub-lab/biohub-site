@@ -22,6 +22,24 @@
         <span class="nome-faixa">Liga Acadêmica de Biotecnologia</span>
     </div>
 
+    <!-- Barra de pesquisa exclusiva para telas mobile -->
+    <form class="busca-mobile" role="search" action="#" method="get">
+        <label class="busca-campo">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16 16 4 4"></path>
+            </svg>
+            <input type="search" name="q" placeholder="Pesquisar notícias, artigos..." aria-label="Pesquisar no BioHub">
+        </label>
+        <button class="busca-filtro" type="button" aria-label="Opções de pesquisa">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M7 12h10m-7 5h4"></path>
+                <circle cx="8" cy="7" r="1.5"></circle>
+                <circle cx="15" cy="12" r="1.5"></circle>
+            </svg>
+        </button>
+    </form>
+
     <!-- ===== CABEÇALHO (seu, com a linha em degradê do colega) ===== -->
     <header class="cabecalho">
         <a href="index.html" class="logo" aria-label="BioHub, ir para o início">
@@ -31,10 +49,11 @@
 
         <nav class="menu" aria-label="Menu principal">
             <ul>
-                <li><a href="index.html" aria-current="page">Início</a></li>
-                <li><a href="noticias.html">Notícias</a></li>
-                <li><a href="artigos.html">Artigos</a></li>
-                <li><a href="encontros.html">Encontros</a></li>
+                <li><a href="index.html" aria-current="page"><span class="icone-menu" aria-hidden="true">⌂</span><span>Início</span></a></li>
+                <li><a href="noticias.html"><span class="icone-menu" aria-hidden="true">▤</span><span>Notícias</span></a></li>
+                <li><a href="artigos.html"><span class="icone-menu" aria-hidden="true">▧</span><span>Artigos</span></a></li>
+                <li><a href="encontros.html"><span class="icone-menu" aria-hidden="true">◷</span><span>Encontros</span></a></li>
+                <li><a href="area-da-liga.html"><span class="icone-menu" aria-hidden="true">♙</span><span>Liga</span></a></li>
             </ul>
         </nav>
 
