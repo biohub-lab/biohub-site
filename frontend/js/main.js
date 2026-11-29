@@ -316,7 +316,9 @@
 
             if (btnPolegarBusca) {
                 btnPolegarBusca.addEventListener('click', () => {
-                    const campoBusca = document.getElementById('busca-noticias');
+                    const campoBusca =
+                        document.getElementById('busca-noticias') ||
+                        document.getElementById('titulo_pesquisa');
                     if (campoBusca) {
                         campoBusca.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         window.setTimeout(() => campoBusca.focus({ preventScroll: true }), 280);
