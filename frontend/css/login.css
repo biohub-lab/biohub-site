@@ -533,3 +533,54 @@ button:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* Navegação de retorno da Área da Liga */
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--lavender);
+    border-radius: 999px;
+    background: var(--lavender-pale);
+    color: var(--purple-deep);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.back-link:hover {
+    background: var(--lavender);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        padding: 0.65rem 1rem;
+    }
+
+    .header-actions {
+        gap: 0.4rem;
+    }
+
+    .header-actions .header-label {
+        display: none;
+    }
+
+    .back-link {
+        min-height: 38px;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.78rem;
+    }
+}

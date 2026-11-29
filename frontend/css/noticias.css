@@ -805,20 +805,28 @@
     }
 
     .noticia-destaque-imagem {
-        min-height: 235px;
+        min-height: 155px;
     }
 
     .noticia-destaque-conteudo {
-        gap: .8rem;
-        padding: 1.35rem;
+        gap: .6rem;
+        padding: 1rem 1.1rem;
     }
 
     .noticia-destaque h2 {
-        font-size: 1.75rem;
+        font-size: 1.4rem;
+        line-height: 1.2;
     }
 
     .noticia-resumo {
-        font-size: .83rem;
+        font-size: .78rem;
+        line-height: 1.45;
+    }
+
+    /* No celular, mantém o foco somente no conteúdo jornalístico. */
+    .painel-sobre,
+    .painel-editoria {
+        display: none;
     }
 
     .noticias-corpo {
