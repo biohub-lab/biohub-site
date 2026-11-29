@@ -1068,3 +1068,360 @@ a:focus-visible {
         align-items: flex-start;
     }
 }
+
+
+
+/* ==========================================================
+   Navegação mobile estilo aplicativo
+   A versão desktop permanece com o cabeçalho original.
+   ========================================================== */
+
+.busca-mobile {
+    display: none;
+}
+
+.icone-menu {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 5.5rem;
+    }
+
+    body {
+        padding-bottom: 5.5rem; /* espaço para a navegação fixa inferior */
+    }
+
+    /* No celular, a faixa identifica o app e a pesquisa vem logo abaixo. */
+    .faixa-superior {
+        min-height: 48px;
+        gap: 0.65rem;
+        padding: 0.65rem 1rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.03em;
+    }
+
+    .faixa-superior strong {
+        font-size: 0.95rem;
+    }
+
+    .nome-faixa {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .busca-mobile {
+        position: sticky;
+        top: 0;
+        z-index: 110;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.7rem 1rem;
+        background: rgba(246, 243, 250, 0.96);
+        border-bottom: 1px solid rgba(60, 1, 69, 0.08);
+        backdrop-filter: blur(12px);
+    }
+
+    .busca-campo {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+        gap: 0.65rem;
+        padding: 0 0.9rem;
+        min-height: 44px;
+        border: 1px solid #E3DCEC;
+        border-radius: 14px;
+        background: #FFFFFF;
+        color: #777083;
+    }
+
+    .busca-campo svg,
+    .busca-filtro svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .busca-campo input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--texto-escuro);
+        font: inherit;
+        font-size: 0.84rem;
+    }
+
+    .busca-campo input::placeholder {
+        color: #928A9B;
+    }
+
+    .busca-campo:focus-within {
+        border-color: var(--verde-medio);
+        box-shadow: 0 0 0 3px rgba(33, 102, 81, 0.10);
+    }
+
+    .busca-filtro {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border: 0;
+        border-radius: 14px;
+        background: var(--roxo-escuro);
+        color: #FFFFFF;
+        cursor: pointer;
+    }
+
+    /* O cabeçalho tradicional dá lugar à barra inferior do app. */
+    .cabecalho {
+        position: static;
+        display: block;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        backdrop-filter: none;
+    }
+
+    .cabecalho > .logo,
+    .cabecalho > .botao-area-liga {
+        display: none;
+    }
+
+    .menu {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 200;
+    width: 100%;
+
+    padding: 0.45rem 0.35rem
+        calc(0.45rem + env(safe-area-inset-bottom));
+
+    /* Degradê com as cores do BioHub */
+    background: linear-gradient(
+        110deg,
+        #005856,
+        #341539
+    );
+
+    border-top: 2px solid #4CAF50;
+
+    box-shadow: 0 -8px 25px rgba(35, 20, 45, 0.18);
+
+    backdrop-filter: blur(14px);
+}
+    }
+
+    .menu ul {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        gap: 0.15rem;
+        width: 100%;
+    }
+
+    .menu li {
+        min-width: 0;
+    }
+
+    .menu a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.18rem;
+        min-height: 49px;
+        padding: 0.35rem 0.1rem;
+        border-radius: 12px;
+        font-size: 0.66rem;
+        line-height: 1.15;
+        color: #F1EEF8;
+        white-space: nowrap;
+    }
+
+    .icone-menu {
+        display: block;
+        font-size: 1.2rem;
+        line-height: 1;
+    }
+
+    .menu a[aria-current="page"] {
+        background: rgba(255, 255, 255, 0.16);
+        color: #A8E6CF;
+        font-weight: 700;
+    }
+
+    .menu a:hover {
+        background: rgba(255, 255, 255, 0.10);
+    }
+
+    /* Ajustes de espaçamento para a tela estreita. */
+    .hero {
+        padding: 1.2rem 1rem 3.2rem;
+    }
+
+    .hero-card {
+        border-radius: 22px;
+    }
+
+    .hero-conteudo {
+        gap: 1rem;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .hero-marca {
+        margin-bottom: 0.2rem;
+    }
+
+    .hero-marca img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .titulo-principal {
+        font-size: clamp(1.85rem, 8vw, 2.45rem);
+    }
+
+    .hero-descricao {
+        font-size: 0.9rem;
+    }
+
+    .hero-imagem {
+        min-height: 245px;
+    }
+
+    .hero-legenda {
+        padding: 1rem;
+    }
+
+    .estatisticas {
+        margin-top: -1.8rem;
+        padding: 0 1rem;
+    }
+
+    .lista-estatisticas {
+        border-radius: 16px;
+    }
+
+    .estatistica {
+        padding: 1rem 0.8rem;
+    }
+
+    .estatistica-numero {
+        font-size: 1.75rem;
+    }
+
+    .estatistica-rotulo {
+        font-size: 0.72rem;
+    }
+
+    .noticias,
+    .encontros {
+        padding: 3.5rem 1rem;
+    }
+
+    .cabecalho-secao {
+        margin-bottom: 1.5rem;
+    }
+
+    .destaque .cartao-noticia-link {
+        min-height: 340px;
+    }
+
+    .destaque .cartao-noticia-corpo {
+        padding: 1.3rem;
+    }
+
+    .cartao-noticia-corpo {
+        padding: 1.1rem;
+    }
+
+    .encontros-intro {
+        padding: 1.7rem;
+    }
+
+    .cartao-evento {
+        padding: 1rem;
+    }
+
+    .data-evento {
+        min-width: 64px;
+        padding: 0.75rem;
+    }
+
+    .info-evento h3 {
+        font-size: 1.05rem;
+    }
+
+    .evento-meta {
+        font-size: 0.76rem;
+    }
+
+    .rodape {
+        padding: 2.5rem 1rem 1.3rem;
+    }
+
+    .rodape-links {
+        gap: 0.7rem 1rem;
+    }
+
+
+/* Em celulares muito estreitos, evita que os rótulos da navegação se espremam. */
+@media (max-width: 360px) {
+    .menu a {
+        font-size: 0.59rem;
+    }
+
+    .icone-menu {
+        font-size: 1.1rem;
+    }
+
+    .nome-faixa {
+        font-size: 0.66rem;
+    }
+}
+
+/* ==========================================================
+   Quantidade de cards por tamanho de tela
+   Desktop: 3 notícias e 2 encontros
+   Tablet: 2 notícias e 2 encontros
+   Celular: 1 notícia e 1 encontro
+   Os cards visíveis mantêm imagens e informações completas.
+   ========================================================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .grid-noticias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-noticias > .cartao-noticia:nth-child(n + 3) {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-noticias {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-noticias > .cartao-noticia:nth-child(n + 2) {
+        display: none;
+    }
+
+    .lista-encontros > .cartao-evento:nth-child(n + 2) {
+        display: none;
+    }
+}
