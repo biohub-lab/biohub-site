@@ -1328,3 +1328,45 @@
     padding: 3rem 0;
     text-align: center;
 }
+
+
+/* Campo de data com mascara + botao do calendario */
+.campo-data-grupo {
+    position: relative;
+}
+
+.campo-data-grupo .campo-entrada {
+    padding-right: 3.6rem;
+}
+
+.botao-calendario {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--roxo-medio);
+    transition: background-color 0.2s ease;
+}
+
+.botao-calendario:hover {
+    background-color: var(--lilas-suave);
+}
+
+/* Campo de calendario do navegador: so serve pra abrir o seletor, ninguem ve */
+.calendario-oculto {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}

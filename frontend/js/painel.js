@@ -1,6 +1,7 @@
 import { signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { auth, esperarUsuario, ApiErro } from "./api.js";
 import { servidor } from "./servidor.js";
+import { mascararData, dataParaIso, isoParaTexto } from "./data-br.js";
 
 const irParaLogin = (motivo) => location.replace("area-da-liga.html" + (motivo ? "?motivo=" + motivo : ""));
 
@@ -277,6 +278,8 @@ const formulario = $("formulario-postagem");
 const entradaTitulo = $("entrada-titulo");
 const entradaTexto = $("entrada-texto");
 const entradaData = $("entrada-data");
+const botaoCalendario = $("botao-calendario");
+const calendario = $("entrada-data-calendario");
 const entradaLocal = $("entrada-local");
 const entradaLink = $("entrada-link");
 const entradaAluno = $("entrada-aluno");
@@ -292,6 +295,41 @@ const barraProgresso = $("barra-progresso");
 const avisoErroPostagem = $("aviso-erro-postagem");
 const envioSucesso = $("envio-sucesso");
 const radiosTipo = formulario.querySelectorAll('input[name="tipo"]');
+
+//? DATA: O CAMPO GUARDA SO OS DIGITOS EM digitosData E A MASCARA MONTA O TEXTO
+let digitosData = "";
+
+function definirData(texto) {
+    entradaData.value = texto;
+    digitosData = texto.replace(/\D/g, "");
+}
+
+entradaData.addEventListener("input", (evento) => {
+    const apagando = (evento.inputType || "").startsWith("delete");
+    const resultado = mascararData(entradaData.value, apagando, digitosData);
+    digitosData = resultado.digitos;
+    entradaData.value = resultado.texto;
+    marcarErro("data", false);
+});
+
+//? CALENDARIO DO NAVEGADOR ABRE PELO BOTAO E PREENCHE O CAMPO DE TEXTO
+botaoCalendario.addEventListener("click", () => {
+    calendario.value = dataParaIso(entradaData.value) || "";
+    if (typeof calendario.showPicker === "function") {
+        try {
+            calendario.showPicker();
+            return;
+        } catch (erro) { /* CAI NO PLANO B */ }
+    }
+    calendario.focus();
+    calendario.click();
+});
+
+calendario.addEventListener("change", () => {
+    if (calendario.value) definirData(isoParaTexto(calendario.value));
+    marcarErro("data", false);
+    entradaData.focus();
+});
 
 //? ORDEM = ORDEM NA TELA. O PRIMEIRO COM ERRO RECEBE O FOCO
 const erros = {
@@ -343,6 +381,7 @@ function abrirFormulario(id) {
     const postagem = id ? estado.postagens.find((p) => p.id === id) : null;
 
     formulario.reset();
+    definirData("");
     Object.keys(erros).forEach((nome) => marcarErro(nome, false));
     avisoErroPostagem.hidden = true;
     envioProgresso.hidden = true;
@@ -367,7 +406,7 @@ function abrirFormulario(id) {
         formulario.elements.tipo.value = postagem.tipo;
         entradaTitulo.value = postagem.titulo;
         entradaTexto.value = postagem.texto || "";
-        entradaData.value = postagem.data_evento || "";
+        definirData(postagem.data_evento ? isoParaTexto(postagem.data_evento) : "");
         entradaLocal.value = postagem.local || "";
         entradaLink.value = postagem.link_externo || "";
         entradaAluno.value = postagem.aluno_autor || "";
@@ -429,17 +468,18 @@ formulario.addEventListener("change", (evento) => {
 });
 
 [
-    [entradaTitulo, "titulo"], [entradaTexto, "texto"], [entradaData, "data"], [entradaLocal, "local"],
+    [entradaTitulo, "titulo"], [entradaTexto, "texto"], [entradaLocal, "local"],
     [entradaLink, "link"], [entradaAluno, "aluno"], [entradaOrientador, "orientador"],
 ].forEach(([campo, nome]) => campo.addEventListener("input", () => marcarErro(nome, false)));
 
 function validar() {
     const tipo = tipoAtual();
     const temFoto = tipo === "noticia" || tipo === "encontro";
+    const dataIso = dataParaIso(entradaData.value);
     const problemas = {
         tipo: !tipo,
         titulo: !entradaTitulo.value.trim(),
-        data: temFoto && !entradaData.value,
+        data: temFoto && !dataIso,
         local: tipo === "encontro" && !entradaLocal.value.trim(),
         link: tipo === "artigo" && !/^https?:\/\/\S+$/i.test(entradaLink.value.trim()),
         aluno: tipo === "artigo" && !entradaAluno.value.trim(),
@@ -448,6 +488,9 @@ function validar() {
         foto: temFoto && !estado.fotoReduzida && !estado.fotoAtual,
     };
     erros.foto.msg.textContent = "Escolha uma foto.";
+    erros.data.msg.textContent = entradaData.value.trim()
+        ? "Data inválida. Use dia/mês/ano, por exemplo 14/11/2026."
+        : "Escolha a data.";
     Object.entries(problemas).forEach(([nome, temErro]) => marcarErro(nome, temErro));
 
     const primeiro = Object.keys(problemas).find((nome) => problemas[nome]);
@@ -460,7 +503,7 @@ function validar() {
     }
 
     const dados = { tipo, titulo: entradaTitulo.value.trim(), texto: entradaTexto.value.trim() };
-    if (tipo === "noticia" || tipo === "encontro") dados.data_evento = entradaData.value;
+    if (tipo === "noticia" || tipo === "encontro") dados.data_evento = dataIso;
     if (tipo === "encontro") dados.local = entradaLocal.value.trim();
     if (tipo === "artigo") {
         dados.link_externo = entradaLink.value.trim();
