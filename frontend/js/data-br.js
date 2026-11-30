@@ -1,4 +1,4 @@
-//? CAMPO DE DATA COM MASCARA dd/mm/aaaa (ESTILO APP DE BANCO)
+//? CAMPO DE DATA COM MASCARA dd/mm/aaaa
 
 //? ISSO PARA FUNCOES PURAS, SEM DOM
 
@@ -7,7 +7,7 @@
 export function mascararData(bruto, apagando, digitosAntes) {
     //!"2026-11-14" (FORMATO DO CALENDARIO):
     //! VIRA 14112026
-    
+
     const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(bruto.trim());
     let digitos = iso ? iso[3] + iso[2] + iso[1] : bruto.replace(/\D/g, "");
     digitos = digitos.slice(0, 8);
@@ -29,7 +29,7 @@ export function dataParaIso(texto) {
     const dia = Number(m[1]);
     const mes = Number(m[2]);
     const ano = Number(m[3]);
-    if (ano < 1900 || ano > 2100) return null;
+    if (ano < 1900 || ano > 2100) return null; //! FEITO:RAPHAEL - FUNCIONA POREM PODE DAR ERRO FUTURO - SE DAR ERRO CORRIGIR ENTRADA
 
     const d = new Date(Date.UTC(ano, mes - 1, dia));
     const existe = d.getUTCFullYear() === ano && d.getUTCMonth() === mes - 1 && d.getUTCDate() === dia;
