@@ -489,7 +489,7 @@ function validar() {
     };
     erros.foto.msg.textContent = "Escolha uma foto.";
     erros.data.msg.textContent = entradaData.value.trim()
-        ? "Data inválida. Use dia/mês/ano, por exemplo 14/11/2026."
+        ? "Data inválida. Use dia/mês/ano, utilize uma data existente!."
         : "Escolha a data.";
     Object.entries(problemas).forEach(([nome, temErro]) => marcarErro(nome, temErro));
 
