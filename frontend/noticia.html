@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Leia a matéria completa no portal BioHub da Liga Acadêmica de Biotecnologia da UniALFA.">
+    <title>Notícia | BioHub - Liga Acadêmica de Biotecnologia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/noticia-detalhe.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/noticias-dados.js" defer></script>
+    <script src="js/noticia-detalhe.js" defer></script>
+</head>
+
+<body class="pagina-noticia-detalhe">
+
+    <div class="faixa-superior" id="topo">
+        <span class="ponto-verde" aria-hidden="true"></span>
+        <strong>BioHub</strong>
+        <span class="nome-faixa">Liga Acadêmica de Biotecnologia</span>
+    </div>
+
+    <header class="cabecalho">
+        <a href="index.html" class="logo" aria-label="BioHub, ir para o início">
+            <img src="img/Logo Oficial - BioHub.jpeg" alt="" class="logo-img">
+            <span class="logo-nome">BioHub</span>
+        </a>
+
+        <nav class="menu menu-desktop" aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="noticias.html" aria-current="page">Notícias</a></li>
+                <li><a href="artigos.html">Artigos</a></li>
+                <li><a href="encontros.html">Encontros</a></li>
+            </ul>
+        </nav>
+
+        <a href="area-da-liga.html" class="botao-area-liga">Área da Liga &rarr;</a>
+    </header>
+
+    <main class="detalhe-container">
+        <nav class="trilha-noticia" aria-label="Você está em">
+            <a href="index.html">Início</a>
+            <span aria-hidden="true">/</span>
+            <a href="noticias.html">Notícias</a>
+            <span aria-hidden="true">/</span>
+            <span id="trilha-editoria">Notícia</span>
+        </nav>
+
+        <article class="materia" id="materia-artigo">
+            <header class="materia-cabecalho">
+                <p class="materia-editoria" id="materia-editoria">Ciência e inovação</p>
+                <h1 id="materia-titulo">Carregando notícia...</h1>
+                <p class="materia-resumo" id="materia-resumo"></p>
+
+                <div class="materia-assinatura">
+                    <span class="assinatura-marca" id="materia-assinatura-inicial" aria-hidden="true">B</span>
+                    <span>
+                        <strong id="materia-autor">Redação BioHub</strong>
+                        <small>Publicado em <time id="materia-data" datetime=""></time></small>
+                    </span>
+                </div>
+            </header>
+
+            <figure class="materia-imagem" id="materia-figura">
+                <img id="materia-img" src="" alt="" onerror="this.style.display='none'">
+                <figcaption id="materia-legenda">Imagem ilustrativa para esta matéria do BioHub.</figcaption>
+            </figure>
+
+            <div class="materia-layout">
+                <div class="materia-texto">
+                    <div id="materia-corpo"></div>
+                    <p class="materia-nota" id="materia-nota" hidden></p>
+                    <a class="voltar-noticias" href="noticias.html">&larr; Voltar para todas as notícias</a>
+                </div>
+
+                <aside class="materia-lateral" aria-label="Mais conteúdos do BioHub">
+                    <div class="lateral-card">
+                        <span class="lateral-selo">BioHub</span>
+                        <h2>Ciência que conecta.</h2>
+                        <p>Acompanhe notícias, pesquisas e atividades da Liga Acadêmica de Biotecnologia.</p>
+                        <a href="noticias.html">Mais notícias <span aria-hidden="true">↗</span></a>
+                    </div>
+
+                    <div class="leia-tambem" id="bloco-leia-tambem">
+                        <p>Leia também</p>
+                        <a href="noticia.html?id=destaque" id="link-leia-tambem">
+                            Confira outra notícia do BioHub <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </article>
+
+        <section class="materia-nao-encontrada" id="materia-nao-encontrada" hidden>
+            <h1>Notícia não encontrada</h1>
+            <p>A publicação que você tentou abrir pode ter sido movida ou não está mais disponível.</p>
+            <a class="voltar-noticias" href="noticias.html">&larr; Voltar para todas as notícias</a>
+        </section>
+    </main>
+
+    <!-- Barra de ícones mobile do Alexandre (com Artigos e Encontros trocados) -->
+    <nav class="barra-navegacao-mobile" aria-label="Navegação principal móvel">
+        <a href="index.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5 10v10h14V10"/></svg>
+            <span>Início</span>
+        </a>
+        <a href="noticias.html" class="item-nav-mobile" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <span>Notícias</span>
+        </a>
+        <a href="artigos.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
+            <span>Artigos</span>
+        </a>
+        <a href="encontros.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+            <span>Encontros</span>
+        </a>
+        <a href="area-da-liga.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 3.5-7 8-7s7 2 8 7"/></svg>
+            <span>Liga</span>
+        </a>
+    </nav>
+
+    <footer class="rodape">
+        <div class="rodape-topo">
+            <div class="rodape-marca">
+                <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia" class="rodape-logo">
+                <div>
+                    <p class="rodape-titulo">BioHub</p>
+                    <p>Liga Acadêmica de Biotecnologia &middot; UniALFA</p>
+                    <p>email-exemplo@biohub.com &middot; @lab-unialfa</p>
+                </div>
+            </div>
+
+            <p class="rodape-descricao">
+                Ciência que conecta, conhecimento que transforma. Um espaço para compartilhar descobertas e fortalecer a comunidade acadêmica.
+            </p>
+        </div>
+
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="index.html">Início</a>
+            <a href="noticias.html">Notícias</a>
+            <a href="artigos.html">Artigos</a>
+            <a href="encontros.html">Encontros</a>
+        </nav>
+
+        <div class="rodape-final">
+            <p class="direitos">&copy; 2026 Projeto BioHub &middot; Todos os Direitos Reservados</p>
+            <a href="#topo" class="voltar-topo">Voltar ao topo &uarr;</a>
+        </div>
+    </footer>
+
+</body>
+</html>

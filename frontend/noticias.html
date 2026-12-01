@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Notícias, avisos oficiais, congressos e representação estudantil da Liga Acadêmica de Biotecnologia (LAB) da UniALFA.">
-    <title>Notícias — BioHub-LAB</title>
+    <meta name="description" content="Notícias sobre biotecnologia, ciência, saúde e comunidade acadêmica no BioHub.">
+    <title>Notícias | BioHub - Liga Acadêmica de Biotecnologia</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,27 +12,27 @@
 
     <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/noticias.css">
     <script src="js/main.js" defer></script>
+    <script src="js/noticias-dados.js" defer></script>
     <script src="js/noticias.js" defer></script>
 </head>
 
-<body>
+<body class="pagina-noticias">
 
-    <!-- 1. FAIXA SUPERIOR (não-sticky: alvo seguro da âncora #topo) -->
     <div class="faixa-superior" id="topo">
         <span class="ponto-verde" aria-hidden="true"></span>
-        <strong>BioHub-LAB</strong>
+        <strong>BioHub</strong>
         <span class="nome-faixa">Liga Acadêmica de Biotecnologia</span>
     </div>
 
-    <!-- 2. CABEÇALHO PRINCIPAL -->
     <header class="cabecalho">
-        <a href="index.html" class="logo" aria-label="BioHub-LAB, ir para o início">
+        <a href="index.html" class="logo" aria-label="BioHub, ir para o início">
             <img src="img/Logo Oficial - BioHub.jpeg" alt="" class="logo-img">
             <span class="logo-nome">BioHub</span>
         </a>
 
-        <nav class="menu" aria-label="Menu principal">
+        <nav class="menu menu-desktop" aria-label="Menu principal">
             <ul>
                 <li><a href="index.html">Início</a></li>
                 <li><a href="noticias.html" aria-current="page">Notícias</a></li>
@@ -41,44 +41,24 @@
             </ul>
         </nav>
 
-        <a href="area-da-liga.html" class="botao-area-liga" aria-label="Acessar Área da Liga">
-            <span class="texto-desktop-liga">Área da </span><span>Liga</span>
-            <span class="icone-seta-liga" aria-hidden="true">&rarr;</span>
-        </a>
+        <a href="area-da-liga.html" class="botao-area-liga">Área da Liga &rarr;</a>
     </header>
 
-    <!-- 3. CONTEÚDO PRINCIPAL DA PÁGINA DE NOTÍCIAS -->
-    <main class="pagina-noticias">
+    <main class="conteudo-noticias">
 
-        <!-- 3.1 BANNER HERO ("O que acontece na LAB") -->
-        <section class="banner-noticias" aria-labelledby="titulo-pagina-noticias">
-            <div class="banner-noticias-icone" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
-                    <path d="M18 14h-8"></path>
-                    <path d="M15 18h-5"></path>
-                    <path d="M10 6h8v4h-8V6Z"></path>
-                </svg>
+        <!-- Cabeçalho da página de notícias (Davi) -->
+        <section class="noticias-abertura" aria-labelledby="titulo-pagina-noticias">
+            <div class="noticias-abertura-texto">
+                <h1 id="titulo-pagina-noticias">Notícias <em>BioHub</em></h1>
+                <p>Acompanhe as novidades da ciência, da biotecnologia e da nossa comunidade acadêmica.</p>
             </div>
-
-            <div class="banner-noticias-textos">
-                <p class="sobretitulo">Mural da Liga &middot; UniALFA</p>
-                <h1 id="titulo-pagina-noticias">O que acontece na LAB</h1>
-                <p class="banner-noticias-descricao">
-                    Avisos oficiais, congressos, editais, representação estudantil e atualizações que movimentam a comunidade de Biotecnologia e Biomedicina.
-                </p>
-            </div>
-
-            <span class="banner-marca-dagua" aria-hidden="true">BIOHUB / NOTÍCIAS</span>
         </section>
 
-        <!-- 3.2 PAINEL DE BUSCA, ORDENAÇÃO POR DATA E FILTROS POR CATEGORIA -->
-        <section class="controles-noticias" aria-label="Buscar, ordenar e filtrar notícias">
-
+        <!-- Barra de Pesquisa e Publicação (Alexandre — sem tags de filtro) -->
+        <section class="controles-noticias" aria-label="Buscar e ordenar notícias">
             <div class="barra-ferramentas-noticias">
-                <!-- Campo de busca em tempo real -->
                 <div class="campo-busca-noticias">
-                    <label for="busca-noticias" class="apenas-leitor-tela">Buscar notícias por título, assunto ou categoria</label>
+                    <label for="busca-noticias" class="apenas-leitor-tela">Buscar notícias por título ou assunto</label>
                     <svg class="icone-busca-noticias" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"></circle>
                         <path d="m21 21-4.3-4.3"></path>
@@ -87,7 +67,7 @@
                         type="search"
                         id="busca-noticias"
                         class="input-busca-noticias"
-                        placeholder="Buscar no feed de notícias..."
+                        placeholder="Pesquisar por assunto..."
                         autocomplete="off"
                     >
                     <button
@@ -99,7 +79,6 @@
                     >&times;</button>
                 </div>
 
-                <!-- Seletor customizado de ordenação por data de publicação -->
                 <div class="seletor-ordenacao" id="seletor-ordenacao">
                     <button
                         type="button"
@@ -187,508 +166,229 @@
                     </ul>
                 </div>
             </div>
-
-            <!-- Pílulas de categoria + resumo dinâmico de resultados -->
-            <div class="linha-filtros-noticias">
-                <div class="lista-pilulas" role="group" aria-label="Filtrar notícias por categoria">
-                    <button type="button" class="pilula-filtro ativo" data-filtro="todos" aria-pressed="true">Todos</button>
-                    <button type="button" class="pilula-filtro" data-filtro="liga" aria-pressed="false">Liga Acadêmica</button>
-                    <button type="button" class="pilula-filtro" data-filtro="congresso" aria-pressed="false">Congresso</button>
-                    <button type="button" class="pilula-filtro" data-filtro="representacao" aria-pressed="false">Representação</button>
-                    <button type="button" class="pilula-filtro" data-filtro="avisos" aria-pressed="false">Avisos</button>
-                    <button type="button" class="pilula-filtro pilula-filtro-salvos" data-filtro="salvos" aria-pressed="false">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                        <span>Salvos</span>
-                        <span class="badge-contador-salvos" data-contador-salvos hidden></span>
-                    </button>
-                </div>
-
-                <div class="resumo-resultados-noticias">
-                    <p id="contador-noticias" class="contador-noticias" role="status" aria-live="polite">
-                        Exibindo 6 notícias
-                    </p>
-                    <button type="button" id="btn-resetar-filtros" class="btn-resetar-filtros" hidden>
-                        Limpar filtros
-                    </button>
-                </div>
-            </div>
-
         </section>
 
-        <!-- 3.3 CATÁLOGO / FEED DE NOTÍCIAS -->
-        <section class="catalogo-noticias" aria-label="Lista de notícias publicadas">
-            <div class="grid-catalogo-noticias" id="grid-noticias-lista">
-
-                <!-- CARTÃO 01: Avisos (14 nov 2026) -->
-                <article class="card-feed-noticia" id="noticia-reunioes" data-categoria="avisos" data-publicacao="2026-11-14">
-                    <figure class="card-feed-midia">
-                        <img src="img/Espaço UniALFA de Estudo Colaborativo.png" alt="Estudantes reunidos em espaço colaborativo do campus da UniALFA">
-                        <span class="card-feed-numero" aria-hidden="true">01</span>
-                    </figure>
-
-                    <div class="card-feed-corpo">
-                        <span class="categoria categoria-avisos">Avisos</span>
-                        <h2>
-                            <a href="#noticia-reunioes" class="link-abrir-noticia">
-                                Mudança no calendário de reuniões mensais de novembro
-                            </a>
-                        </h2>
-                        <p class="card-feed-resumo">
-                            Confira os novos horários dos encontros administrativos da LAB e a pauta de encerramento do semestre 2026.2.
-                        </p>
-
-                        <div class="card-feed-completo" hidden>
-                            <p>A diretoria da Liga Acadêmica de Biotecnologia (LAB) informa que as reuniões ordinárias de novembro passaram para as quartas-feiras, às 18h15, antecedendo o início das aulas do período noturno na UniALFA.</p>
-                            <p>Na pauta deste mês estão a definição das bancas de apresentação interna, o balanço dos grupos de estudo do semestre e o planejamento das atividades de recepção para 2027.1. A participação dos membros efetivos conta presença em ata.</p>
-                        </div>
-
-                        <div class="card-feed-rodape">
-                            <span class="card-feed-meta">
-                                <time datetime="2026-11-14">14 nov 2026</time> &middot; 2 min de leitura
-                            </span>
-                            <span class="card-feed-acao" aria-hidden="true">Ler <span class="card-feed-seta">&rarr;</span></span>
-                        </div>
-
-                        <div class="acoes-sociais-noticia">
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="salvar"
-                                data-item-id="noticia-reunioes"
-                                aria-pressed="false"
-                                aria-label="Salvar notícia: Mudança no calendário de reuniões mensais de novembro"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                                <span class="rotulo-salvar">Salvar</span>
-                            </button>
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="compartilhar"
-                                data-share-titulo="Mudança no calendário de reuniões mensais de novembro"
-                                data-share-texto="Confira os novos horários dos encontros administrativos da LAB."
-                                data-share-url="noticias.html#noticia-reunioes"
-                                aria-label="Compartilhar notícia: Mudança no calendário de reuniões mensais"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-                                <span>Compartilhar</span>
-                            </button>
-                            <span class="icone-ler-mobile" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-                            </span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- CARTÃO 02: Liga Acadêmica (04 nov 2026) -->
-                <article class="card-feed-noticia" id="noticia-grupos-pesquisa" data-categoria="liga" data-publicacao="2026-11-04">
-                    <figure class="card-feed-midia">
-                        <img src="img/Gemini_Generated_Image_n9bl7xn9bl7xn9bl.jpg" alt="Pesquisador de jaleco analisando amostras em microscópio no laboratório" loading="lazy">
-                        <span class="card-feed-numero" aria-hidden="true">02</span>
-                    </figure>
-
-                    <div class="card-feed-corpo">
-                        <span class="categoria categoria-liga">Liga Acadêmica</span>
-                        <h2>
-                            <a href="#noticia-grupos-pesquisa" class="link-abrir-noticia">
-                                LAB abre chamada para grupos de pesquisa aplicada em Biotecnologia
-                            </a>
-                        </h2>
-                        <p class="card-feed-resumo">
-                            Estudantes de Biomedicina podem se inscrever nas frentes de diagnóstico molecular, microbiologia e genética.
-                        </p>
-
-                        <div class="card-feed-completo" hidden>
-                            <p>Estão abertas as inscrições internas para os novos núcleos de estudo e iniciação científica organizados pela Liga Acadêmica de Biotecnologia (LAB) em parceria com docentes convidados do curso de Biomedicina.</p>
-                            <p>Cada grupo realizará encontros quinzenais voltados à leitura crítica de artigos, discussão de protocolos laboratoriais e elaboração de resumos científicos para congressos regionais. Os interessados devem preencher a ficha disponível com a coordenação da liga.</p>
-                        </div>
-
-                        <div class="card-feed-rodape">
-                            <span class="card-feed-meta">
-                                <time datetime="2026-11-04">04 nov 2026</time> &middot; 3 min de leitura
-                            </span>
-                            <span class="card-feed-acao" aria-hidden="true">Ler <span class="card-feed-seta">&rarr;</span></span>
-                        </div>
-
-                        <div class="acoes-sociais-noticia">
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="salvar"
-                                data-item-id="noticia-grupos-pesquisa"
-                                aria-pressed="false"
-                                aria-label="Salvar notícia: LAB abre chamada para grupos de pesquisa"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                                <span class="rotulo-salvar">Salvar</span>
-                            </button>
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="compartilhar"
-                                data-share-titulo="LAB abre chamada para grupos de pesquisa aplicada em Biotecnologia"
-                                data-share-texto="Inscreva-se nas frentes de diagnóstico molecular, microbiologia e genética."
-                                data-share-url="noticias.html#noticia-grupos-pesquisa"
-                                aria-label="Compartilhar notícia: LAB abre chamada para grupos de pesquisa"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-                                <span>Compartilhar</span>
-                            </button>
-                            <span class="icone-ler-mobile" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-                            </span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- CARTÃO 03: Congresso (10 out 2026 — alinhado com index.html) -->
-                <article class="card-feed-noticia" id="noticia-congresso" data-categoria="congresso" data-publicacao="2026-10-10">
-                    <figure class="card-feed-midia">
-                        <img src="img/Congresso de Biomedicina UniALFA.png" alt="Estudantes participando de palestra no auditório durante congresso acadêmico" loading="lazy">
-                        <span class="card-feed-numero" aria-hidden="true">03</span>
-                    </figure>
-
-                    <div class="card-feed-corpo">
-                        <span class="categoria categoria-congresso">Congresso</span>
-                        <h2>
-                            <a href="#noticia-congresso" class="link-abrir-noticia">
-                                Inscrições abertas para o III Congresso de Biomedicina
-                            </a>
-                        </h2>
-                        <p class="card-feed-resumo">
-                            O evento reúne palestras, minicursos práticos e aceita submissão de trabalhos científicos até 20 de novembro.
-                        </p>
-
-                        <div class="card-feed-completo" hidden>
-                            <p>O III Congresso de Biomedicina da UniALFA já está com inscrições abertas para ouvintes e autores de resumos científicos. A programação contempla mesas-redondas sobre biotecnologia diagnóstica, análises clínicas e inovação em saúde.</p>
-                            <p>Integrantes da LAB terão plantão de orientação para padronização de pôsteres e normas ABNT. As submissões de trabalhos seguem abertas até o dia 20 de novembro, com emissão de certificado institucional para participantes e apresentadores.</p>
-                        </div>
-
-                        <div class="card-feed-rodape">
-                            <span class="card-feed-meta">
-                                <time datetime="2026-10-10">10 out 2026</time> &middot; 3 min de leitura
-                            </span>
-                            <span class="card-feed-acao" aria-hidden="true">Ler <span class="card-feed-seta">&rarr;</span></span>
-                        </div>
-
-                        <div class="acoes-sociais-noticia">
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="salvar"
-                                data-item-id="noticia-congresso"
-                                aria-pressed="false"
-                                aria-label="Salvar notícia: III Congresso de Biomedicina"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                                <span class="rotulo-salvar">Salvar</span>
-                            </button>
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="compartilhar"
-                                data-share-titulo="Inscrições abertas para o III Congresso de Biomedicina"
-                                data-share-texto="Palestras, minicursos práticos e submissão de trabalhos até 20 de novembro."
-                                data-share-url="noticias.html#noticia-congresso"
-                                aria-label="Compartilhar notícia: III Congresso de Biomedicina"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-                                <span>Compartilhar</span>
-                            </button>
-                            <span class="icone-ler-mobile" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-                            </span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- CARTÃO 04: Representação (08 out 2026 — alinhado com index.html) -->
-                <article class="card-feed-noticia" id="noticia-sala-estudos" data-categoria="representacao" data-publicacao="2026-10-08">
-                    <figure class="card-feed-midia">
-                        <img src="img/Espaço UniALFA de Estudo Colaborativo.png" alt="Área externa arborizada e espaço de convivência acadêmica no campus" loading="lazy">
-                        <span class="card-feed-numero" aria-hidden="true">04</span>
-                    </figure>
-
-                    <div class="card-feed-corpo">
-                        <span class="categoria categoria-representacao">Representação</span>
-                        <h2>
-                            <a href="#noticia-sala-estudos" class="link-abrir-noticia">
-                                Nova sala de estudos colaborativos é inaugurada no campus
-                            </a>
-                        </h2>
-                        <p class="card-feed-resumo">
-                            O espaço já está disponível para os alunos e conta com estrutura dedicada para reuniões de ligas e grupos de pesquisa.
-                        </p>
-
-                        <div class="card-feed-completo" hidden>
-                            <p>Após diálogo entre a representação discente, as ligas acadêmicas e a coordenação, o novo espaço de estudos colaborativos foi oficialmente entregue aos estudantes no campus da UniALFA.</p>
-                            <p>O ambiente dispõe de mesas coletivas, pontos de energia para notebooks e quadro de apoio para revisões em grupo. O agendamento de horários prioritários para reuniões da LAB pode ser solicitado junto aos representantes de turma.</p>
-                        </div>
-
-                        <div class="card-feed-rodape">
-                            <span class="card-feed-meta">
-                                <time datetime="2026-10-08">08 out 2026</time> &middot; 4 min de leitura
-                            </span>
-                            <span class="card-feed-acao" aria-hidden="true">Ler <span class="card-feed-seta">&rarr;</span></span>
-                        </div>
-
-                        <div class="acoes-sociais-noticia">
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="salvar"
-                                data-item-id="noticia-sala-estudos"
-                                aria-pressed="false"
-                                aria-label="Salvar notícia: Nova sala de estudos colaborativos"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                                <span class="rotulo-salvar">Salvar</span>
-                            </button>
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="compartilhar"
-                                data-share-titulo="Nova sala de estudos colaborativos é inaugurada no campus"
-                                data-share-texto="Espaço dedicado para estudos e reuniões de ligas acadêmicas na UniALFA."
-                                data-share-url="noticias.html#noticia-sala-estudos"
-                                aria-label="Compartilhar notícia: Nova sala de estudos colaborativos"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-                                <span>Compartilhar</span>
-                            </button>
-                            <span class="icone-ler-mobile" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-                            </span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- CARTÃO 05: Avisos (28 set 2026) -->
-                <article class="card-feed-noticia" id="noticia-certificados" data-categoria="avisos" data-publicacao="2026-09-28">
-                    <figure class="card-feed-midia">
-                        <img src="img/Congresso de Biomedicina UniALFA.png" alt="Estudantes acompanhando apresentação científica em auditório universitário" loading="lazy">
-                        <span class="card-feed-numero" aria-hidden="true">05</span>
-                    </figure>
-
-                    <div class="card-feed-corpo">
-                        <span class="categoria categoria-avisos">Avisos</span>
-                        <h2>
-                            <a href="#noticia-certificados" class="link-abrir-noticia">
-                                Orientações para validação de certificados e horas complementares
-                            </a>
-                        </h2>
-                        <p class="card-feed-resumo">
-                            Veja o passo a passo para emitir e protocolar os certificados dos encontros e workshops promovidos pela LAB.
-                        </p>
-
-                        <div class="card-feed-completo" hidden>
-                            <p>Os certificados referentes aos encontros científicos e oficinas realizados pela Liga Acadêmica de Biotecnologia já estão disponíveis para conferência pelos alunos que assinaram a lista de presença.</p>
-                            <p>Para contabilizar a carga horária como atividade complementar, confira se o seu nome completo e número de matrícula estão corretos no documento antes de enviá-lo pelo portal acadêmico da instituição dentro do prazo semestral.</p>
-                        </div>
-
-                        <div class="card-feed-rodape">
-                            <span class="card-feed-meta">
-                                <time datetime="2026-09-28">28 set 2026</time> &middot; 2 min de leitura
-                            </span>
-                            <span class="card-feed-acao" aria-hidden="true">Ler <span class="card-feed-seta">&rarr;</span></span>
-                        </div>
-
-                        <div class="acoes-sociais-noticia">
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="salvar"
-                                data-item-id="noticia-certificados"
-                                aria-pressed="false"
-                                aria-label="Salvar notícia: Orientações para validação de certificados"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                                <span class="rotulo-salvar">Salvar</span>
-                            </button>
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="compartilhar"
-                                data-share-titulo="Orientações para validação de certificados e horas complementares"
-                                data-share-texto="Passo a passo para emitir e protocolar certificados da LAB."
-                                data-share-url="noticias.html#noticia-certificados"
-                                aria-label="Compartilhar notícia: Validação de certificados"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-                                <span>Compartilhar</span>
-                            </button>
-                            <span class="icone-ler-mobile" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-                            </span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- CARTÃO 06: Liga Acadêmica (15 set 2026 — alinhado com index.html) -->
-                <article class="card-feed-noticia" id="noticia-processo-seletivo" data-categoria="liga" data-publicacao="2026-09-15">
-                    <figure class="card-feed-midia">
-                        <img src="img/Resultado do Processo Seletivo UniALFA 2026.2.png" alt="Estudante realizando procedimento com pipeta em bancada de laboratório" loading="lazy">
-                        <span class="card-feed-numero" aria-hidden="true">06</span>
-                    </figure>
-
-                    <div class="card-feed-corpo">
-                        <span class="categoria categoria-liga">Liga Acadêmica</span>
-                        <h2>
-                            <a href="#noticia-processo-seletivo" class="link-abrir-noticia">
-                                Resultado do processo seletivo para novos membros 2026.2
-                            </a>
-                        </h2>
-                        <p class="card-feed-resumo">
-                            Os candidatos aprovados já podem conferir a lista oficial e acessar o cronograma de integração da liga.
-                        </p>
-
-                        <div class="card-feed-completo" hidden>
-                            <p>A Liga Acadêmica de Biotecnologia (LAB) parabeniza todos os estudantes que participaram das etapas da seleção 2026.2. A relação final de aprovados contempla novos membros para as frentes científica, de comunicação e de organização de encontros.</p>
-                            <p>A reunião de boas-vindas e acolhimento apresentará o estatuto da liga, o calendário de publicações do portal BioHub-LAB e a divisão das equipes de trabalho para o semestre.</p>
-                        </div>
-
-                        <div class="card-feed-rodape">
-                            <span class="card-feed-meta">
-                                <time datetime="2026-09-15">15 set 2026</time> &middot; 2 min de leitura
-                            </span>
-                            <span class="card-feed-acao" aria-hidden="true">Ler <span class="card-feed-seta">&rarr;</span></span>
-                        </div>
-
-                        <div class="acoes-sociais-noticia">
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="salvar"
-                                data-item-id="noticia-processo-seletivo"
-                                aria-pressed="false"
-                                aria-label="Salvar notícia: Resultado do processo seletivo 2026.2"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                                <span class="rotulo-salvar">Salvar</span>
-                            </button>
-                            <button
-                                type="button"
-                                class="btn-acao-social"
-                                data-acao="compartilhar"
-                                data-share-titulo="Resultado do processo seletivo para novos membros 2026.2"
-                                data-share-texto="Confira a lista oficial de aprovados da LAB 2026.2."
-                                data-share-url="noticias.html#noticia-processo-seletivo"
-                                aria-label="Compartilhar notícia: Resultado do processo seletivo 2026.2"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-                                <span>Compartilhar</span>
-                            </button>
-                            <span class="icone-ler-mobile" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-                            </span>
-                        </div>
-                    </div>
-                </article>
-
+        <!-- Notícia Destaque (Davi) -->
+        <section class="noticia-destaque" id="noticia-destaque-card" aria-labelledby="titulo-destaque">
+            <div class="noticia-destaque-imagem">
+                <img src="img/noticia-destaque.jpg" alt="Pesquisadora trabalhando em um laboratório de biotecnologia" onerror="this.style.display='none'">
+                <span class="selo-destaque">Destaque</span>
             </div>
 
-            <!-- Estado vazio amigável quando busca/categoria não encontra itens -->
-            <div class="noticias-vazio" id="mensagem-vazio" hidden>
-                <div class="noticias-vazio-icone" aria-hidden="true">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <path d="m21 21-4.3-4.3"></path>
-                        <path d="M8 11h6"></path>
-                    </svg>
+            <div class="noticia-destaque-conteudo">
+                <p class="noticia-editoria">CIÊNCIA &amp; INOVAÇÃO</p>
+                <h2 id="titulo-destaque">
+                    <a href="noticia.html?id=destaque">Avanços da biotecnologia abrem novos caminhos para a pesquisa e a saúde</a>
+                </h2>
+                <p class="noticia-resumo">Conheça algumas das áreas de pesquisa que estão impulsionando novas descobertas e ampliando as possibilidades da ciência.</p>
+                <div class="noticia-rodape-destaque">
+                    <time datetime="2026-11-20">20 nov 2026</time>
+                    <a href="noticia.html?id=destaque" class="link-leitura">Leia a matéria <span aria-hidden="true">&rarr;</span></a>
                 </div>
-                <h2 class="noticias-vazio-titulo" id="mensagem-vazio-titulo">Nenhuma notícia encontrada</h2>
-                <p class="noticias-vazio-texto" id="mensagem-vazio-detalhe">
-                    Tente buscar por outro termo ou limpar os filtros selecionados.
-                </p>
-                <button type="button" id="btn-vazio-limpar" class="btn-secundario btn-vazio-acao">
-                    Mostrar todas as notícias
-                </button>
             </div>
         </section>
+
+        <!-- Últimas Notícias + Paginação + Explore o BioHub (Davi) -->
+        <div class="noticias-corpo">
+            <section class="noticias-listagem" id="secao-ultimas-noticias" aria-labelledby="titulo-ultimas-noticias">
+                <div class="noticias-titulo-secao">
+                    <div>
+                        <p class="sobretitulo">Fique por dentro</p>
+                        <h2 id="titulo-ultimas-noticias">Últimas notícias</h2>
+                    </div>
+                </div>
+
+                <div class="noticias-lista" id="noticias-lista">
+
+                    <article class="noticia-item" data-noticia-id="congresso" data-publicacao="2026-10-10">
+                        <a href="noticia.html?id=congresso" class="noticia-item-imagem">
+                            <img src="img/Congresso de Biomedicina UniALFA.png" alt="Auditório durante evento acadêmico" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=congresso">Inscrições abertas para o III Congresso de Biomedicina</a></h3>
+                            <p>Estudantes e pesquisadores podem participar do encontro e acompanhar a programação científica.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-10-10">10 out 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="diagnostico" data-publicacao="2026-10-08">
+                        <a href="noticia.html?id=diagnostico" class="noticia-item-imagem">
+                            <img src="img/noticia-laboratorio.jpg" alt="Pesquisador realizando análise em laboratório" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=diagnostico">Novas tecnologias ampliam possibilidades no diagnóstico laboratorial</a></h3>
+                            <p>Ferramentas modernas ajudam a tornar análises mais precisas e fortalecem a pesquisa biomédica.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-10-08">08 out 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="sala-estudos" data-publicacao="2026-10-08">
+                        <a href="noticia.html?id=sala-estudos" class="noticia-item-imagem">
+                            <img src="img/Espaço UniALFA de Estudo Colaborativo.png" alt="Estudantes em espaço de estudo universitário" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=sala-estudos">Nova sala de estudos colaborativos é inaugurada no campus</a></h3>
+                            <p>O espaço busca incentivar a troca de conhecimento e a integração entre estudantes.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-10-08">08 out 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="processo-seletivo" data-publicacao="2026-09-15">
+                        <a href="noticia.html?id=processo-seletivo" class="noticia-item-imagem">
+                            <img src="img/Resultado do Processo Seletivo UniALFA 2026.2.png" alt="Estudante utilizando micropipeta em laboratório" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=processo-seletivo">BioHub divulga resultado do processo seletivo para novos membros</a></h3>
+                            <p>Confira as informações sobre a seleção e os próximos passos para os novos integrantes.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-09-15">15 set 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="vacinas" data-publicacao="2026-09-02">
+                        <a href="noticia.html?id=vacinas" class="noticia-item-imagem">
+                            <img src="img/noticia-laboratorio.jpg" alt="Imagem ilustrativa relacionada à notícia" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=vacinas">Pesquisas buscam aprimorar o desenvolvimento de vacinas</a></h3>
+                            <p>Estudos científicos investigam novas estratégias para desenvolver imunizantes e ampliar a proteção da população.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-09-02">02 de setembro de 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="bioinformatica" data-publicacao="2026-08-28">
+                        <a href="noticia.html?id=bioinformatica" class="noticia-item-imagem">
+                            <img src="img/noticia-laboratorio.jpg" alt="Imagem ilustrativa relacionada à notícia" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=bioinformatica">Bioinformática ganha espaço na análise de dados biológicos</a></h3>
+                            <p>Ferramentas computacionais ajudam pesquisadores a organizar e interpretar grandes volumes de informações biológicas.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-08-28">28 de agosto de 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="microbiologia" data-publicacao="2026-08-19">
+                        <a href="noticia.html?id=microbiologia" class="noticia-item-imagem">
+                            <img src="img/noticia-laboratorio.jpg" alt="Imagem ilustrativa relacionada à notícia" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=microbiologia">Microbiologia destaca a importância do estudo dos microrganismos</a></h3>
+                            <p>Pesquisas com microrganismos contribuem para diferentes campos, da saúde à indústria e ao meio ambiente.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-08-19">19 de agosto de 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="semana-ciencia" data-publicacao="2026-08-12">
+                        <a href="noticia.html?id=semana-ciencia" class="noticia-item-imagem">
+                            <img src="img/noticia-universidade.jpg" alt="Imagem ilustrativa relacionada à notícia" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=semana-ciencia">Liga Acadêmica prepara atividades para a semana de ciência</a></h3>
+                            <p>A programação demonstrativa reúne atividades de divulgação científica e integração entre estudantes.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-08-12">12 de agosto de 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="diagnostico-precoce" data-publicacao="2026-08-05">
+                        <a href="noticia.html?id=diagnostico-precoce" class="noticia-item-imagem">
+                            <img src="img/noticia-congresso.jpg" alt="Imagem ilustrativa relacionada à notícia" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=diagnostico-precoce">Diagnóstico precoce é tema de encontro sobre biomarcadores</a></h3>
+                            <p>Tema de palestra da agenda do BioHub, biomarcadores ajudam a ilustrar a conexão entre pesquisa e prática clínica.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-08-05">05 de agosto de 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="formacao" data-publicacao="2026-07-29">
+                        <a href="noticia.html?id=formacao" class="noticia-item-imagem">
+                            <img src="img/noticia-laboratorio.jpg" alt="Imagem ilustrativa relacionada à notícia" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=formacao">Atividades práticas aproximam estudantes da rotina de laboratório</a></h3>
+                            <p>Experiências práticas complementam o aprendizado e estimulam o contato com procedimentos científicos.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-07-29">29 de julho de 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="colaboracao" data-publicacao="2026-07-16">
+                        <a href="noticia.html?id=colaboracao" class="noticia-item-imagem">
+                            <img src="img/noticia-universidade.jpg" alt="Imagem ilustrativa relacionada à notícia" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=colaboracao">Projetos colaborativos fortalecem a produção de conhecimento</a></h3>
+                            <p>A colaboração entre estudantes e pesquisadores favorece a troca de experiências e ideias.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-07-16">16 de julho de 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="noticia-item" data-noticia-id="selecao" data-publicacao="2026-07-03">
+                        <a href="noticia.html?id=selecao" class="noticia-item-imagem">
+                            <img src="img/noticia-liga.jpg" alt="Imagem ilustrativa relacionada à notícia" onerror="this.style.display='none'">
+                        </a>
+                        <div class="noticia-item-conteudo">
+                            <h3><a href="noticia.html?id=selecao">Participação em ligas acadêmicas amplia oportunidades de aprendizado</a></h3>
+                            <p>Ligas acadêmicas oferecem oportunidades de envolvimento em atividades, projetos e debates científicos.</p>
+                            <div class="noticia-item-meta">
+                                <time datetime="2026-07-03">03 de julho de 2026</time>
+                                <span>Por Redação BioHub</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p id="mensagem-sem-resultados" class="sem-resultados" hidden>Nenhuma notícia encontrada para essa pesquisa.</p>
+
+                <nav class="paginacao-noticias" aria-label="Paginação das notícias" id="paginacao-noticias"></nav>
+            </section>
+
+            <!-- Coluna lateral -->
+            <aside class="noticias-lateral" aria-label="Mais informações">
+                <section class="painel-editoria">
+                    <h2>Explore o BioHub</h2>
+                    <a href="artigos.html">Artigos científicos <span aria-hidden="true">&rarr;</span></a>
+                    <a href="encontros.html">Próximos encontros <span aria-hidden="true">&rarr;</span></a>
+                    <a href="area-da-liga.html">Área da Liga <span aria-hidden="true">&rarr;</span></a>
+                </section>
+            </aside>
+        </div>
 
     </main>
 
-    <!-- 4. MODAL DE LEITURA DA NOTÍCIA COMPLETA (Bottom Sheet com 1 mão no celular) -->
-    <div
-        class="modal-noticia-backdrop"
-        id="modal-noticia"
-        aria-hidden="true"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-noticia-titulo"
-    >
-        <div class="modal-noticia-caixa" role="document">
-            <div class="modal-alca-mobile" aria-hidden="true">
-                <span></span>
-            </div>
-
-            <div class="modal-noticia-topo">
-                <span class="categoria" id="modal-noticia-categoria">Categoria</span>
-
-                <button type="button" class="modal-noticia-fechar" id="btn-fechar-modal" aria-label="Fechar leitura da notícia">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-
-            <div class="modal-noticia-conteudo-scroll">
-                <figure class="modal-noticia-figura">
-                    <img src="img/Logo Oficial - BioHub.jpeg" alt="" id="modal-noticia-img" class="modal-noticia-imagem">
-                </figure>
-
-                <p class="modal-noticia-meta" id="modal-noticia-meta"></p>
-
-                <h2 id="modal-noticia-titulo">Título da notícia</h2>
-
-                <p class="modal-noticia-resumo-destaque" id="modal-noticia-resumo"></p>
-
-                <div class="modal-noticia-corpo" id="modal-noticia-corpo"></div>
-
-                <p class="modal-noticia-rodape-nota">
-                    Para mais detalhes sobre esta atualização, acompanhe os comunicados oficiais no mural do curso de Biomedicina ou entre em contato com a diretoria da Liga Acadêmica de Biotecnologia (LAB) pelo perfil oficial <strong>@lab-unialfa</strong>.
-                </p>
-            </div>
-
-            <!-- Barra inferior na zona do polegar para fechar/salvar/compartilhar com 1 mão -->
-            <div class="modal-acoes-mobile">
-                <button
-                    type="button"
-                    class="btn-acao-social"
-                    id="btn-modal-salvar"
-                    data-acao="salvar"
-                    data-item-id=""
-                    aria-pressed="false"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                    <span class="rotulo-salvar">Salvar</span>
-                </button>
-                <button
-                    type="button"
-                    class="btn-acao-social"
-                    id="btn-modal-compartilhar"
-                    data-acao="compartilhar"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-                    <span>Compartilhar</span>
-                </button>
-                <button type="button" class="btn-modal-voltar-feed" id="btn-modal-voltar">
-                    Voltar ao feed
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 5. ATALHO FLUTUANTE NA ZONA DO POLEGAR (Buscar + Topo no celular) -->
-    <div class="atalho-polegar-mobile" id="atalho-polegar-mobile">
-        <button type="button" class="btn-polegar btn-polegar-secundario" id="btn-polegar-busca" aria-label="Ir para a busca">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <span>Buscar</span>
-        </button>
-        <button type="button" class="btn-polegar" id="btn-polegar-topo" aria-label="Voltar ao topo do feed">
-            <span aria-hidden="true">&uarr;</span> Topo
-        </button>
-    </div>
-
-    <!-- 6. BARRA DE NAVEGAÇÃO INFERIOR FIXA (uso com 1 mão em telas menores) -->
+    <!-- Barra de ícones mobile do Alexandre (com Artigos e Encontros trocados) -->
     <nav class="barra-navegacao-mobile" aria-label="Navegação principal móvel">
         <a href="index.html" class="item-nav-mobile">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5 10v10h14V10"/></svg>
@@ -698,13 +398,13 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
             <span>Notícias</span>
         </a>
-        <a href="encontros.html" class="item-nav-mobile">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
-            <span>Encontros</span>
-        </a>
         <a href="artigos.html" class="item-nav-mobile">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
             <span>Artigos</span>
+        </a>
+        <a href="encontros.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+            <span>Encontros</span>
         </a>
         <a href="area-da-liga.html" class="item-nav-mobile">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 3.5-7 8-7s7 2 8 7"/></svg>
@@ -712,17 +412,12 @@
         </a>
     </nav>
 
-    <!-- 7. RODAPÉ INSTITUCIONAL -->
     <footer class="rodape">
         <div class="rodape-topo">
             <div class="rodape-marca">
-                <img
-                    src="img/Logo Oficial - BioHub.jpeg"
-                    alt="Logo da Liga Acadêmica de Biotecnologia"
-                    class="rodape-logo"
-                >
+                <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia" class="rodape-logo">
                 <div>
-                    <p class="rodape-titulo">BioHub-LAB</p>
+                    <p class="rodape-titulo">BioHub</p>
                     <p>Liga Acadêmica de Biotecnologia &middot; UniALFA</p>
                     <p>email-exemplo@biohub.com &middot; @lab-unialfa</p>
                 </div>
@@ -741,12 +436,8 @@
         </nav>
 
         <div class="rodape-final">
-            <p class="direitos">
-                &copy; 2026 Projeto BioHub-LAB &middot; Todos os Direitos Reservados
-            </p>
-            <a href="#topo" class="voltar-topo">
-                Voltar ao topo <span aria-hidden="true">&uarr;</span>
-            </a>
+            <p class="direitos">&copy; 2026 Projeto BioHub &middot; Todos os Direitos Reservados</p>
+            <a href="#topo" class="voltar-topo">Voltar ao topo &uarr;</a>
         </div>
     </footer>
 
