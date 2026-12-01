@@ -533,3 +533,175 @@ button:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Navegação de retorno da Área da Liga (Desktop) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--lavender);
+    border-radius: 999px;
+    background: var(--lavender-pale);
+    color: var(--purple-deep);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.back-link:hover {
+    background: var(--lavender);
+    transform: translateY(-1px);
+}
+
+/* Barra de Ícones Mobile do Alexandre mantida na Área da Liga */
+.barra-navegacao-mobile {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    body:has(.barra-navegacao-mobile) {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .barra-navegacao-mobile {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 300;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        gap: 0.15rem;
+        padding: 0.3rem 0.35rem max(0.45rem, env(safe-area-inset-bottom, 0px));
+        background-color: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--lavender);
+        box-shadow: 0 -8px 26px rgba(52, 21, 57, 0.09);
+    }
+
+    .item-nav-mobile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        min-height: 52px;
+        padding: 0.25rem 0.15rem;
+        border-radius: 14px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .item-nav-mobile svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .item-nav-mobile[aria-current="page"] {
+        background-color: var(--green-pale);
+        color: var(--green);
+        font-weight: 700;
+    }
+
+    /* No celular, a barra de ícones substitui os links de retorno do cabeçalho */
+    .site-header {
+        padding: 0.65rem 1rem;
+    }
+
+    .header-actions {
+        gap: 0.4rem;
+    }
+
+    .header-actions .header-label,
+    .site-header .header-user > a,
+    .site-header .back-link {
+        display: none;
+    }
+
+    .login-page {
+        min-height: auto;
+        padding: 0.85rem 0.8rem 1rem;
+    }
+
+    .login-card {
+        border-radius: 20px;
+    }
+
+    .login-card::before {
+        height: 5px;
+    }
+
+    .card-heading {
+        gap: 0.3rem;
+        padding: 1rem 1.1rem 0;
+    }
+
+    .lock-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+    }
+
+    .lock-badge svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .eyebrow {
+        margin-top: 0.25rem;
+        font-size: 0.64rem;
+    }
+
+    .card-heading h1 {
+        font-size: 1.8rem;
+    }
+
+    .intro {
+        font-size: 0.82rem;
+        line-height: 1.35;
+    }
+
+    #login-form {
+        gap: 0.75rem;
+        padding: 1rem 1.1rem 1.15rem;
+    }
+
+    #login-form .field {
+        gap: 0.35rem;
+    }
+
+    #login-form .field input {
+        min-height: 46px;
+        padding: 0.65rem 0.8rem;
+    }
+
+    .card-footer {
+        padding: 0.8rem 1.1rem 1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .item-nav-mobile {
+        font-size: 0.6rem;
+    }
+}
