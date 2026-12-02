@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Próximos encontros, palestras e workshops da Liga Acadêmica de Biotecnologia (LAB) da UniALFA.">
-    <title>Encontros — BioHub-LAB</title>
+    <meta name="description" content="Agenda de encontros, workshops, visitas técnicas e congressos da Liga Acadêmica de Biotecnologia (LAB) da UniALFA.">
+    <title>Encontros | BioHub - Liga Acadêmica de Biotecnologia</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,18 +12,21 @@
 
     <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/encontros.css">
     <script src="js/main.js" defer></script>
+    <script src="js/encontros.js" defer></script>
 </head>
-<body>
+
+<body class="pagina-encontros">
 
     <div class="faixa-superior" id="topo">
         <span class="ponto-verde" aria-hidden="true"></span>
-        <strong>BioHub-LAB</strong>
+        <strong>BioHub</strong>
         <span class="nome-faixa">Liga Acadêmica de Biotecnologia</span>
     </div>
 
     <header class="cabecalho">
-        <a href="index.html" class="logo" aria-label="BioHub-LAB, ir para o início">
+        <a href="index.html" class="logo" aria-label="BioHub, ir para o início">
             <img src="img/Logo Oficial - BioHub.jpeg" alt="" class="logo-img">
             <span class="logo-nome">BioHub</span>
         </a>
@@ -40,50 +43,321 @@
         <a href="area-da-liga.html" class="botao-area-liga">Área da Liga &rarr;</a>
     </header>
 
-    <main class="pagina-compacta">
-        <section class="painel-secao-interna" aria-labelledby="titulo-pagina-encontros">
-            <p class="sobretitulo">Agenda da Liga &middot; UniALFA</p>
-            <h1 id="titulo-pagina-encontros">Próximos encontros</h1>
-            <p>
-                Palestras, oficinas práticas e reuniões abertas promovidas pela Liga Acadêmica de Biotecnologia.
-            </p>
+    <main class="conteudo-encontros">
+
+        <!-- Banner principal inspirado no modelo ("Conexões que inspiram") na paleta BioHub -->
+        <section class="encontros-banner" aria-labelledby="titulo-pagina-encontros">
+            <div class="encontros-banner-aneis" aria-hidden="true"></div>
+
+            <div class="encontros-banner-principal">
+                <div class="encontros-banner-icone" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+                        <path d="M8 2v4"></path>
+                        <path d="M16 2v4"></path>
+                        <path d="M3 10h18"></path>
+                        <path d="M8 14h3"></path>
+                    </svg>
+                </div>
+
+                <div class="encontros-banner-texto">
+                    <p class="encontros-sobretitulo">Encontros</p>
+                    <h1 id="titulo-pagina-encontros">Conexões que <em>inspiram</em></h1>
+                    <p class="encontros-subtitulo">
+                        Encontros, workshops e eventos para aproximar a LAB e os estudantes.
+                    </p>
+                </div>
+            </div>
+
+            <span class="encontros-banner-marca" aria-hidden="true">Agenda / Encontros</span>
         </section>
 
-        <div class="lista-encontros">
-            <article class="cartao-evento">
-                <time datetime="2026-11-05" class="data-evento">
-                    <span class="dia">05</span>
-                    <span class="mes">NOV</span>
-                </time>
-                <div class="info-evento">
-                    <span class="evento-categoria">Palestra</span>
-                    <h3>Biomarcadores no diagnóstico precoce do câncer</h3>
-                    <p class="detalhes-evento">Profa. Dra. Ana Paula Souza</p>
-                    <ul class="evento-meta">
-                        <li><span class="icone-meta" aria-hidden="true">◷</span> 19h</li>
-                        <li><span class="icone-meta" aria-hidden="true">⌖</span> Bloco C, Sala 12</li>
-                    </ul>
+        <!-- Barra de Pesquisa, Ordenação e Pílulas de Categoria -->
+        <section class="controles-encontros" aria-label="Buscar, filtrar e ordenar encontros">
+            <div class="barra-ferramentas-encontros">
+                <div class="campo-busca-encontros">
+                    <label for="busca-encontros" class="apenas-leitor-tela">Buscar encontros por tema, palestrante ou local</label>
+                    <svg class="icone-busca-encontros" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input
+                        type="search"
+                        id="busca-encontros"
+                        class="input-busca-encontros"
+                        placeholder="Pesquisar por tema, palestrante ou local..."
+                        autocomplete="off"
+                    >
+                    <button
+                        type="button"
+                        id="btn-limpar-busca-encontros"
+                        class="btn-limpar-busca-encontros"
+                        aria-label="Limpar texto da busca"
+                        hidden
+                    >&times;</button>
                 </div>
-            </article>
 
-            <article class="cartao-evento">
-                <time datetime="2026-11-12" class="data-evento">
-                    <span class="dia">12</span>
-                    <span class="mes">NOV</span>
-                </time>
-                <div class="info-evento">
-                    <span class="evento-categoria">Workshop</span>
-                    <h3>Hematologia clínica: casos práticos e interpretação laboratorial</h3>
-                    <p class="detalhes-evento">Profissional convidado</p>
-                    <ul class="evento-meta">
-                        <li><span class="icone-meta" aria-hidden="true">◷</span> 20h</li>
-                        <li><span class="icone-meta" aria-hidden="true">⌖</span> Online, Google Meet</li>
+                <div class="seletor-ordenacao-encontros" id="seletor-ordenacao-encontros">
+                    <button
+                        type="button"
+                        class="gatilho-ordenacao-encontros"
+                        id="btn-ordem-encontros"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-controls="menu-ordem-encontros"
+                        aria-label="Ordenar agenda: Próximos primeiro"
+                    >
+                        <span class="icone-gatilho-encontros" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m3 16 4 4 4-4"></path>
+                                <path d="M7 20V4"></path>
+                                <path d="M11 4h10"></path>
+                                <path d="M11 8h7"></path>
+                                <path d="M11 12h4"></path>
+                            </svg>
+                        </span>
+                        <span class="textos-gatilho-encontros">
+                            <span class="rotulo-gatilho-encontros">Agenda</span>
+                            <strong class="valor-gatilho-encontros" id="texto-ordem-encontros">Próximos primeiro</strong>
+                        </span>
+                        <span class="seta-gatilho-encontros" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6"></path>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <ul
+                        class="menu-ordenacao-encontros"
+                        id="menu-ordem-encontros"
+                        role="listbox"
+                        aria-label="Ordenar encontros por data"
+                        hidden
+                    >
+                        <li
+                            class="opcao-ordenacao-encontros ativo"
+                            role="option"
+                            tabindex="-1"
+                            data-valor="proximos"
+                            aria-selected="true"
+                        >
+                            <span class="opcao-encontros-icone" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                                    <path d="M16 2v4M8 2v4M3 10h18"></path>
+                                </svg>
+                            </span>
+                            <span class="opcao-encontros-textos">
+                                <strong>Próximos primeiro</strong>
+                                <small>Destaques futuros seguidos do histórico</small>
+                            </span>
+                            <span class="opcao-encontros-check" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                        </li>
+
+                        <li
+                            class="opcao-ordenacao-encontros"
+                            role="option"
+                            tabindex="-1"
+                            data-valor="cronologica"
+                            aria-selected="false"
+                        >
+                            <span class="opcao-encontros-icone" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 5v14"></path>
+                                    <path d="m19 12-7 7-7-7"></path>
+                                </svg>
+                            </span>
+                            <span class="opcao-encontros-textos">
+                                <strong>Ordem cronológica</strong>
+                                <small>Do início ao fim do calendário</small>
+                            </span>
+                            <span class="opcao-encontros-check" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                        </li>
+
+                        <li
+                            class="opcao-ordenacao-encontros"
+                            role="option"
+                            tabindex="-1"
+                            data-valor="recentes"
+                            aria-selected="false"
+                        >
+                            <span class="opcao-encontros-icone" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 19V5"></path>
+                                    <path d="m5 12 7-7 7 7"></path>
+                                </svg>
+                            </span>
+                            <span class="opcao-encontros-textos">
+                                <strong>Mais recentes primeiro</strong>
+                                <small>Datas mais novas no topo</small>
+                            </span>
+                            <span class="opcao-encontros-check" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                        </li>
                     </ul>
                 </div>
-            </article>
+            </div>
+
+            <!-- Linha de pílulas de categoria (modelo) + filtro rápido de período -->
+            <div class="barra-pilulas-encontros">
+                <div class="lista-pilulas-categorias" role="group" aria-label="Filtrar encontros por categoria">
+                    <button type="button" class="pilula-categoria ativa" data-categoria="todos" aria-pressed="true">
+                        Todos
+                    </button>
+                    <button type="button" class="pilula-categoria" data-categoria="encontro" aria-pressed="false">
+                        Encontros
+                    </button>
+                    <button type="button" class="pilula-categoria" data-categoria="workshop" aria-pressed="false">
+                        Workshops
+                    </button>
+                    <button type="button" class="pilula-categoria" data-categoria="visita" aria-pressed="false">
+                        Visitas técnicas
+                    </button>
+                    <button type="button" class="pilula-categoria" data-categoria="congresso" aria-pressed="false">
+                        Congressos
+                    </button>
+                </div>
+
+                <div class="filtro-periodo-encontros" role="group" aria-label="Filtrar por período">
+                    <button type="button" class="pilula-periodo ativa" data-periodo="todos" aria-pressed="true">
+                        Todos os períodos
+                    </button>
+                    <button type="button" class="pilula-periodo" data-periodo="proximos" aria-pressed="false">
+                        Próximos
+                    </button>
+                    <button type="button" class="pilula-periodo" data-periodo="realizados" aria-pressed="false">
+                        Histórico
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumo acessível de resultados -->
+        <p class="resumo-resultados-encontros apenas-leitor-tela" id="resumo-resultados-encontros" role="status" aria-live="polite"></p>
+
+        <!-- Agenda agrupada por mês (renderizada por encontros.js + fallback sem JS) -->
+        <div class="agenda-encontros" id="agenda-encontros">
+            <noscript>
+                <p class="sem-resultados-encontros">Ative o JavaScript no navegador para visualizar e filtrar a agenda completa de encontros.</p>
+            </noscript>
         </div>
+
+        <!-- Estado vazio para buscas/filtros sem retorno -->
+        <div id="vazio-encontros" class="sem-resultados-encontros" hidden>
+            <p class="sem-resultados-titulo">Nenhum encontro encontrado para esse filtro.</p>
+            <p class="sem-resultados-subtitulo">Tente buscar por outro termo ou redefinir os filtros selecionados.</p>
+            <button type="button" id="btn-resetar-filtros" class="btn-resetar-encontros">Mostrar todos os encontros</button>
+        </div>
+
+        <!-- Faixa Explore o BioHub (mesma coesão editorial de Notícias) -->
+        <section class="explorar-biohub-encontros" aria-labelledby="titulo-explorar-encontros">
+            <div class="explorar-cabecalho">
+                <div>
+                    <p class="sobretitulo">Continue navegando</p>
+                    <h2 id="titulo-explorar-encontros">Explore o BioHub</h2>
+                </div>
+            </div>
+
+            <div class="explorar-grade">
+                <a href="noticias.html" class="explorar-cartao">
+                    <div>
+                        <strong>Notícias BioHub</strong>
+                        <p>Novidades da ciência, biotecnologia e conquistas da nossa comunidade.</p>
+                    </div>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+
+                <a href="artigos.html" class="explorar-cartao">
+                    <div>
+                        <strong>Artigos científicos</strong>
+                        <p>Produções acadêmicas, resumos e pesquisas orientadas na UniALFA.</p>
+                    </div>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+
+                <a href="area-da-liga.html" class="explorar-cartao">
+                    <div>
+                        <strong>Área da Liga</strong>
+                        <p>Acesso exclusivo para integrantes da LAB publicarem novos encontros.</p>
+                    </div>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+        </section>
+
     </main>
 
+    <!-- Modal acessível de detalhes do encontro -->
+    <dialog class="modal-encontro" id="modal-encontro" aria-labelledby="modal-encontro-titulo">
+        <div class="modal-encontro-caixa">
+            <div class="modal-encontro-topo">
+                <div class="modal-encontro-etiquetas">
+                    <span class="selo-status-encontro proximo" id="modal-encontro-status">Próximo evento</span>
+                    <span class="selo-categoria-encontro" id="modal-encontro-categoria">Encontro</span>
+                </div>
+                <button type="button" class="modal-encontro-fechar" id="btn-fechar-modal-topo" aria-label="Fechar detalhes do encontro">
+                    &times;
+                </button>
+            </div>
+
+            <figure class="modal-encontro-figura" id="modal-encontro-figura" hidden>
+                <img id="modal-encontro-img" src="" alt="">
+            </figure>
+
+            <div class="modal-encontro-conteudo">
+                <h2 id="modal-encontro-titulo">Título do encontro</h2>
+                <p class="modal-encontro-subtitulo" id="modal-encontro-subtitulo"></p>
+
+                <dl class="modal-encontro-grade-info">
+                    <div class="modal-info-item">
+                        <dt>Data</dt>
+                        <dd><time id="modal-encontro-data" datetime=""></time></dd>
+                    </div>
+                    <div class="modal-info-item">
+                        <dt>Horário</dt>
+                        <dd id="modal-encontro-horario"></dd>
+                    </div>
+                    <div class="modal-info-item">
+                        <dt>Local / Transmissão</dt>
+                        <dd id="modal-encontro-local"></dd>
+                    </div>
+                    <div class="modal-info-item">
+                        <dt>Organização</dt>
+                        <dd id="modal-encontro-autor"></dd>
+                    </div>
+                </dl>
+
+                <div class="modal-encontro-descricao" id="modal-encontro-descricao"></div>
+
+                <div class="modal-encontro-rodape">
+                    <button type="button" class="btn-copiar-encontro" id="btn-copiar-link-encontro">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                        <span id="texto-copiar-encontro">Copiar link do encontro</span>
+                    </button>
+
+                    <button type="button" class="btn-fechar-modal-acao" id="btn-fechar-modal-rodape">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Barra de ícones mobile do Alexandre -->
     <nav class="barra-navegacao-mobile" aria-label="Navegação principal móvel">
         <a href="index.html" class="item-nav-mobile">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5 10v10h14V10"/></svg>
@@ -112,11 +386,12 @@
             <div class="rodape-marca">
                 <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia" class="rodape-logo">
                 <div>
-                    <p class="rodape-titulo">BioHub-LAB</p>
+                    <p class="rodape-titulo">BioHub</p>
                     <p>Liga Acadêmica de Biotecnologia &middot; UniALFA</p>
                     <p>email-exemplo@biohub.com &middot; @lab-unialfa</p>
                 </div>
             </div>
+
             <p class="rodape-descricao">
                 Ciência que conecta, conhecimento que transforma. Um espaço para compartilhar descobertas e fortalecer a comunidade acadêmica.
             </p>
@@ -130,7 +405,7 @@
         </nav>
 
         <div class="rodape-final">
-            <p class="direitos">&copy; 2026 Projeto BioHub-LAB &middot; Todos os Direitos Reservados</p>
+            <p class="direitos">&copy; 2026 Projeto BioHub &middot; Todos os Direitos Reservados</p>
             <a href="#topo" class="voltar-topo">Voltar ao topo &uarr;</a>
         </div>
     </footer>

@@ -1,0 +1,1373 @@
+/* ==========================================================
+   BioHub — Página de Encontros (css/encontros.css)
+   Layout inspirado no protótipo modelo ("Conexões que inspiram" +
+   agrupamento mensal + pílulas) integrado à paleta oficial BioHub
+   e aos controles de busca/ordenação da aba de Notícias.
+   ========================================================== */
+
+.apenas-leitor-tela {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.pagina-encontros {
+    --encontros-largura: 1200px;
+}
+
+.conteudo-encontros {
+    width: min(var(--encontros-largura), calc(100% - 3rem));
+    margin: 0 auto;
+    padding: 2.6rem 0 5.5rem;
+}
+
+/* ---------- 1. Banner de abertura ("Conexões que inspiram") ---------- */
+
+.encontros-banner {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2rem, 4.2vw, 3.2rem) clamp(1.6rem, 4vw, 3rem);
+    border: 1px solid rgba(103, 49, 101, 0.14);
+    border-radius: var(--raio-painel);
+    background:
+        radial-gradient(circle at 88% 35%, rgba(0, 88, 86, 0.08) 0%, transparent 48%),
+        linear-gradient(125deg, #EAF4EF 0%, #F7F3FC 54%, #E8F3ED 100%);
+    box-shadow: 0 14px 34px rgba(52, 21, 57, 0.06);
+}
+
+.encontros-banner-aneis {
+    position: absolute;
+    top: -115px;
+    right: -75px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 34px solid rgba(0, 88, 86, 0.065);
+    pointer-events: none;
+}
+
+.encontros-banner-aneis::after {
+    content: "";
+    position: absolute;
+    inset: 24px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(103, 49, 101, 0.14);
+}
+
+.encontros-banner-principal {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    max-width: 720px;
+}
+
+.encontros-banner-icone {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 17px;
+    background: linear-gradient(140deg, var(--verde-manguezal) 0%, var(--verde-medio) 100%);
+    color: var(--branco);
+    box-shadow: 0 12px 24px rgba(0, 88, 86, 0.22);
+}
+
+.encontros-banner-texto {
+    min-width: 0;
+}
+
+.encontros-sobretitulo {
+    margin-bottom: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--verde-manguezal);
+}
+
+.encontros-banner h1 {
+    margin: 0 0 0.45rem;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+    color: var(--roxo-escuro);
+}
+
+.encontros-banner h1 em {
+    color: var(--verde-manguezal);
+    font-weight: 400;
+}
+
+.encontros-subtitulo {
+    max-width: 560px;
+    font-size: 0.98rem;
+    color: var(--texto-suave);
+}
+
+.encontros-banner-marca {
+    position: absolute;
+    right: 1.75rem;
+    bottom: 1.15rem;
+    z-index: 1;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(52, 21, 57, 0.42);
+}
+
+/* ---------- 2. Barra de Pesquisa, Ordenação e Pílulas ---------- */
+
+.controles-encontros {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    min-width: 0;
+    max-width: 100%;
+    padding: 1.05rem 1.2rem;
+    margin: 1.5rem 0 2.6rem;
+    background-color: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--lilas-suave);
+    border-radius: 22px;
+    box-shadow: 0 8px 22px rgba(52, 21, 57, 0.05);
+}
+
+.barra-ferramentas-encontros {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: center;
+}
+
+.campo-busca-encontros {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icone-busca-encontros {
+    position: absolute;
+    left: 1rem;
+    color: var(--verde-manguezal);
+    pointer-events: none;
+}
+
+.input-busca-encontros {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 2.75rem;
+    border: 1.5px solid rgba(33, 102, 81, 0.22);
+    border-radius: 14px;
+    background-color: var(--branco);
+    font-family: var(--fonte-principal);
+    font-size: 0.95rem;
+    color: var(--texto-escuro);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-busca-encontros::-webkit-search-cancel-button,
+.input-busca-encontros::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.input-busca-encontros::placeholder {
+    color: var(--texto-suave);
+    opacity: 0.8;
+}
+
+.input-busca-encontros:focus {
+    outline: none;
+    border-color: var(--verde-manguezal);
+    box-shadow: 0 0 0 3px rgba(0, 88, 86, 0.14);
+}
+
+.btn-limpar-busca-encontros {
+    position: absolute;
+    right: 0.55rem;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--nevoa-lilas);
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--roxo-escuro);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-limpar-busca-encontros[hidden] {
+    display: none !important;
+}
+
+.btn-limpar-busca-encontros:hover {
+    background-color: var(--lilas-suave);
+}
+
+.btn-limpar-busca-encontros:focus-visible {
+    outline: 2px solid var(--roxo-medio);
+    outline-offset: 2px;
+}
+
+/* Seletor customizado de Ordenação da Agenda */
+.seletor-ordenacao-encontros {
+    position: relative;
+    min-width: 248px;
+}
+
+.gatilho-ordenacao-encontros {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.38rem 0.6rem 0.38rem 0.52rem;
+    border: 1.5px solid rgba(103, 49, 101, 0.18);
+    border-radius: 15px;
+    background-color: var(--branco);
+    font-family: var(--fonte-principal);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.gatilho-ordenacao-encontros:hover {
+    border-color: rgba(103, 49, 101, 0.42);
+    background-color: #FDFBFF;
+}
+
+.gatilho-ordenacao-encontros:focus-visible {
+    outline: none;
+    border-color: var(--roxo-medio);
+    box-shadow: 0 0 0 3px rgba(103, 49, 101, 0.15);
+}
+
+.gatilho-ordenacao-encontros[aria-expanded="true"] {
+    border-color: var(--roxo-medio);
+    background-color: var(--branco);
+    box-shadow: 0 8px 20px rgba(103, 49, 101, 0.12), 0 0 0 3px rgba(103, 49, 101, 0.1);
+}
+
+.icone-gatilho-encontros {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--nevoa-lilas) 0%, var(--nevoa-verde) 100%);
+    color: var(--roxo-medio);
+}
+
+.textos-gatilho-encontros {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.rotulo-gatilho-encontros {
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    color: var(--texto-suave);
+}
+
+.valor-gatilho-encontros {
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--roxo-escuro);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.seta-gatilho-encontros {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--nevoa-lilas);
+    color: var(--roxo-escuro);
+    transition: transform 0.22s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.gatilho-ordenacao-encontros[aria-expanded="true"] .seta-gatilho-encontros {
+    transform: rotate(180deg);
+    background-color: var(--roxo-medio);
+    color: var(--branco);
+}
+
+.menu-ordenacao-encontros {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 60;
+    min-width: 295px;
+    padding: 0.42rem;
+    border: 1px solid var(--lilas-etiqueta);
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 38px rgba(52, 21, 57, 0.18), 0 4px 12px rgba(2, 46, 45, 0.07);
+    animation: surgir-menu-encontros 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.menu-ordenacao-encontros[hidden] {
+    display: none !important;
+}
+
+@keyframes surgir-menu-encontros {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.opcao-ordenacao-encontros {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 22px;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 50px;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.opcao-ordenacao-encontros + .opcao-ordenacao-encontros {
+    margin-top: 0.25rem;
+}
+
+.opcao-ordenacao-encontros:hover {
+    background-color: var(--nevoa-lilas);
+}
+
+.opcao-ordenacao-encontros:focus-visible {
+    outline: none;
+    background-color: var(--nevoa-lilas);
+    border-color: var(--roxo-medio);
+}
+
+.opcao-encontros-icone {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: var(--nevoa-lilas);
+    color: var(--roxo-medio);
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.opcao-encontros-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    min-width: 0;
+}
+
+.opcao-encontros-textos strong {
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--texto-escuro);
+}
+
+.opcao-encontros-textos small {
+    font-size: 0.72rem;
+    line-height: 1.25;
+    color: var(--texto-suave);
+}
+
+.opcao-encontros-check {
+    display: grid;
+    place-items: center;
+    color: var(--verde-manguezal);
+    opacity: 0;
+    transform: scale(0.75);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.opcao-ordenacao-encontros.ativo {
+    background: linear-gradient(135deg, var(--nevoa-verde) 0%, var(--nevoa-lilas) 100%);
+    border-color: rgba(33, 102, 81, 0.24);
+}
+
+.opcao-ordenacao-encontros.ativo .opcao-encontros-icone {
+    background-color: var(--verde-manguezal);
+    color: var(--branco);
+}
+
+.opcao-ordenacao-encontros.ativo .opcao-encontros-textos strong {
+    font-weight: 700;
+    color: var(--verde-hero);
+}
+
+.opcao-ordenacao-encontros.ativo .opcao-encontros-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Linha de Pílulas de Categoria (modelo) + Período */
+.barra-pilulas-encontros {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    min-width: 0;
+    max-width: 100%;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(52, 21, 57, 0.08);
+}
+
+.lista-pilulas-categorias {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.pilula-categoria {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 38px;
+    max-width: 100%;
+    padding: 0.45rem 1.05rem;
+    border: 1px solid rgba(52, 21, 57, 0.14);
+    border-radius: 999px;
+    background-color: var(--branco);
+    font-family: var(--fonte-principal);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--texto-escuro);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pilula-categoria:hover {
+    border-color: var(--verde-manguezal);
+    background-color: var(--nevoa-verde);
+    color: var(--verde-hero);
+}
+
+.pilula-categoria:focus-visible {
+    outline: 2px solid var(--roxo-medio);
+    outline-offset: 2px;
+}
+
+.pilula-categoria.ativa {
+    border-color: var(--verde-manguezal);
+    background-color: var(--verde-manguezal);
+    color: var(--branco);
+    box-shadow: 0 6px 16px rgba(0, 88, 86, 0.2);
+}
+
+.filtro-periodo-encontros {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    max-width: 100%;
+    padding: 0.22rem;
+    border: 1px solid var(--lilas-suave);
+    border-radius: 999px;
+    background-color: var(--nevoa-lilas);
+}
+
+.pilula-periodo {
+    min-height: 32px;
+    padding: 0.3rem 0.8rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-family: var(--fonte-principal);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.pilula-periodo:hover {
+    color: var(--roxo-escuro);
+}
+
+.pilula-periodo:focus-visible {
+    outline: 2px solid var(--roxo-medio);
+    outline-offset: 1px;
+}
+
+.pilula-periodo.ativa {
+    background-color: var(--roxo-escuro);
+    color: var(--branco);
+}
+
+/* ---------- 3. Agenda Agrupada por Mês ---------- */
+
+.agenda-encontros {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+}
+
+.agenda-encontros[hidden] {
+    display: none !important;
+}
+
+.divisor-historico-encontros {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0.35rem 0 -0.8rem;
+    color: var(--roxo-medio);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.divisor-historico-encontros::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(103, 49, 101, 0.24), transparent);
+}
+
+.grupo-mes-encontros {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.cabecalho-mes-encontros {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding-left: 0.15rem;
+}
+
+.mes-numero {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.25rem, 3.8vw, 3rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--verde-manguezal);
+}
+
+.mes-divisor {
+    width: 1.5px;
+    height: 2.3rem;
+    background: linear-gradient(to bottom, rgba(0, 88, 86, 0.36), rgba(103, 49, 101, 0.25));
+}
+
+.mes-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+}
+
+.mes-ano {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.1;
+    color: var(--texto-suave);
+}
+
+.mes-nome {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.12;
+    color: var(--roxo-escuro);
+}
+
+.lista-cards-encontros {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ---------- 4. Cartão Horizontal de Encontro (estilo modelo) ---------- */
+
+.card-encontro {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.45rem;
+    padding: 1.25rem 1.5rem 1.25rem 1.25rem;
+    background-color: var(--branco);
+    border: 1px solid rgba(52, 21, 57, 0.11);
+    border-radius: 22px;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card-encontro:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 88, 86, 0.34);
+    box-shadow: 0 14px 30px rgba(52, 21, 57, 0.1);
+}
+
+.card-encontro:focus-within {
+    border-color: var(--verde-manguezal);
+    box-shadow: 0 0 0 3px rgba(0, 88, 86, 0.14);
+}
+
+.card-encontro-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 88px;
+    padding: 0.85rem 0.65rem;
+    border-radius: 16px;
+    background: linear-gradient(145deg, var(--nevoa-verde) 0%, #E5F1EA 55%, var(--nevoa-lilas) 100%);
+    text-align: center;
+}
+
+.card-encontro-dia {
+    font-family: var(--fonte-titulo);
+    font-size: 2.05rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--verde-manguezal);
+}
+
+.card-encontro-mes {
+    margin-top: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--roxo-medio);
+}
+
+.card-encontro.eh-realizado .card-encontro-data {
+    background: linear-gradient(145deg, var(--nevoa-lilas) 0%, #ECE6F6 100%);
+}
+
+.card-encontro.eh-realizado .card-encontro-dia {
+    color: var(--roxo-escuro);
+}
+
+.card-encontro-corpo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.42rem;
+    min-width: 0;
+}
+
+.card-encontro-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.selo-status-encontro {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.62rem;
+    border-radius: 7px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.selo-status-encontro.proximo {
+    background-color: #DBF0E5;
+    color: var(--verde-manguezal);
+}
+
+.selo-status-encontro.realizado {
+    background-color: var(--nevoa-lilas);
+    border: 1px solid rgba(103, 49, 101, 0.16);
+    color: var(--roxo-medio);
+}
+
+.selo-categoria-encontro {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.58rem;
+    border-radius: 7px;
+    background-color: rgba(233, 215, 250, 0.48);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--roxo-escuro);
+    line-height: 1.2;
+}
+
+.card-encontro-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.28;
+    color: var(--roxo-escuro);
+    transition: color 0.2s ease;
+}
+
+.card-encontro:hover .card-encontro-titulo {
+    color: var(--verde-manguezal);
+}
+
+.card-encontro-resumo {
+    font-size: 0.87rem;
+    line-height: 1.48;
+    color: var(--texto-suave);
+}
+
+.card-encontro-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.35rem;
+    margin-top: 0.18rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--verde-manguezal);
+}
+
+.card-encontro-meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.card-encontro-meta svg {
+    flex-shrink: 0;
+    color: var(--verde-manguezal);
+}
+
+.card-encontro-acao {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid rgba(0, 88, 86, 0.2);
+    border-radius: 50%;
+    background-color: var(--branco);
+    color: var(--verde-manguezal);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.card-encontro:hover .card-encontro-acao,
+.card-encontro-acao:focus-visible {
+    outline: none;
+    border-color: var(--verde-manguezal);
+    background-color: var(--verde-manguezal);
+    color: var(--branco);
+    transform: translateX(2px);
+}
+
+/* ---------- 5. Estado Vazio ---------- */
+
+.sem-resultados-encontros {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 1.6rem 1.8rem;
+    border: 1px solid rgba(52, 21, 57, 0.12);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.sem-resultados-encontros[hidden] {
+    display: none !important;
+}
+
+.sem-resultados-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--roxo-escuro);
+}
+
+.sem-resultados-subtitulo {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+}
+
+.btn-resetar-encontros {
+    margin-top: 0.55rem;
+    padding: 0.6rem 1.15rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--verde-manguezal);
+    font-family: var(--fonte-principal);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--branco);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-resetar-encontros:hover {
+    background-color: var(--verde-medio);
+}
+
+.btn-resetar-encontros:focus-visible {
+    outline: 2px solid var(--roxo-medio);
+    outline-offset: 2px;
+}
+
+/* ---------- 6. Explore o BioHub ---------- */
+
+.explorar-biohub-encontros {
+    margin-top: 4.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(60, 1, 69, 0.1);
+}
+
+.explorar-cabecalho {
+    margin-bottom: 1.35rem;
+}
+
+.explorar-cabecalho h2 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.65rem, 2.8vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--roxo-escuro);
+}
+
+.explorar-grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.explorar-cartao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.35rem 1.4rem;
+    border: 1px solid var(--lilas-suave);
+    border-radius: var(--raio-cartao);
+    background-color: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 8px 24px rgba(52, 21, 57, 0.05);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.explorar-cartao:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 88, 86, 0.34);
+    box-shadow: var(--sombra-cartao);
+}
+
+.explorar-cartao strong {
+    display: block;
+    margin-bottom: 0.28rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--roxo-escuro);
+}
+
+.explorar-cartao p {
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: var(--texto-suave);
+}
+
+.explorar-cartao span {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--nevoa-verde);
+    color: var(--verde-manguezal);
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.explorar-cartao:hover span {
+    background-color: var(--verde-manguezal);
+    color: var(--branco);
+}
+
+/* ---------- 7. Modal Acessível de Detalhes do Encontro ---------- */
+
+.modal-encontro {
+    width: min(640px, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--lilas-suave);
+    border-radius: 26px;
+    background-color: var(--branco);
+    color: var(--texto-escuro);
+    box-shadow: 0 28px 60px rgba(26, 12, 34, 0.32);
+    overflow-y: auto;
+}
+
+.modal-encontro::backdrop {
+    background-color: rgba(24, 10, 31, 0.58);
+    backdrop-filter: blur(5px);
+}
+
+.modal-encontro[open] {
+    animation: surgir-modal-encontro 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes surgir-modal-encontro {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-encontro-caixa {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-encontro-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 0.95rem;
+}
+
+.modal-encontro-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.modal-encontro-fechar {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--lilas-suave);
+    border-radius: 50%;
+    background-color: var(--nevoa-lilas);
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--roxo-escuro);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-encontro-fechar:hover {
+    background-color: var(--roxo-escuro);
+    color: var(--branco);
+}
+
+.modal-encontro-fechar:focus-visible {
+    outline: 2px solid var(--roxo-medio);
+    outline-offset: 2px;
+}
+
+.modal-encontro-figura {
+    margin: 0 1.5rem 0.3rem;
+    aspect-ratio: 16 / 9;
+    max-height: 250px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--nevoa-verde), var(--lilas-suave));
+}
+
+.modal-encontro-figura[hidden] {
+    display: none !important;
+}
+
+.modal-encontro-figura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-encontro-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.7rem 1.5rem 1.55rem;
+}
+
+.modal-encontro-conteudo h2 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--roxo-escuro);
+}
+
+.modal-encontro-subtitulo {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--verde-manguezal);
+}
+
+.modal-encontro-subtitulo[hidden] {
+    display: none !important;
+}
+
+.modal-encontro-grade-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid rgba(52, 21, 57, 0.1);
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--nevoa-verde) 0%, var(--nevoa-lilas) 100%);
+}
+
+.modal-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.modal-info-item dt {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--roxo-medio);
+}
+
+.modal-info-item dd {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--texto-escuro);
+}
+
+.modal-encontro-descricao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: 0.93rem;
+    line-height: 1.68;
+    color: var(--texto-suave);
+}
+
+.modal-encontro-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(52, 21, 57, 0.1);
+}
+
+.btn-copiar-encontro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.55rem 1.05rem;
+    border: 1.5px solid rgba(0, 88, 86, 0.28);
+    border-radius: 999px;
+    background-color: var(--nevoa-verde);
+    font-family: var(--fonte-principal);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--verde-manguezal);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-copiar-encontro:hover,
+.btn-copiar-encontro.copiado {
+    border-color: var(--verde-manguezal);
+    background-color: var(--verde-manguezal);
+    color: var(--branco);
+}
+
+.btn-copiar-encontro:focus-visible,
+.btn-fechar-modal-acao:focus-visible {
+    outline: 2px solid var(--roxo-medio);
+    outline-offset: 2px;
+}
+
+.btn-fechar-modal-acao {
+    min-height: 42px;
+    padding: 0.55rem 1.3rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--roxo-escuro);
+    font-family: var(--fonte-principal);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--branco);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-fechar-modal-acao:hover {
+    background-color: var(--roxo-medio);
+}
+
+/* ---------- 8. Responsividade Tablet e Mobile ---------- */
+
+@media (max-width: 900px) {
+    .explorar-grade {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .barra-ferramentas-encontros {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .seletor-ordenacao-encontros {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .menu-ordenacao-encontros {
+        left: 0;
+        right: 0;
+        min-width: 0;
+    }
+
+    .barra-pilulas-encontros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtro-periodo-encontros {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .conteudo-encontros {
+        width: calc(100% - 2rem);
+        padding: 1.4rem 0 3.5rem;
+    }
+
+    .encontros-banner {
+        padding: 1.45rem 1.25rem 1.55rem;
+        border-radius: 22px;
+    }
+
+    .encontros-banner-aneis {
+        width: 220px;
+        height: 220px;
+        top: -85px;
+        right: -65px;
+        border-width: 22px;
+    }
+
+    .encontros-banner-principal {
+        align-items: flex-start;
+        gap: 0.95rem;
+    }
+
+    .encontros-banner-icone {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+    }
+
+    .encontros-banner-icone svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .encontros-banner h1 {
+        font-size: clamp(1.75rem, 8.2vw, 2.25rem);
+    }
+
+    .encontros-subtitulo {
+        font-size: 0.88rem;
+        line-height: 1.45;
+    }
+
+    .encontros-banner-marca {
+        display: none;
+    }
+
+    .controles-encontros {
+        padding: 0.85rem;
+        margin: 1.15rem 0 2rem;
+        border-radius: 18px;
+    }
+
+    .input-busca-encontros {
+        font-size: 1rem;
+    }
+
+    .lista-pilulas-categorias {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .pilula-categoria {
+        min-height: 36px;
+        padding: 0.4rem 0.85rem;
+        font-size: 0.8rem;
+    }
+
+    .filtro-periodo-encontros {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        border-radius: 16px;
+    }
+
+    .pilula-periodo {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 0.38rem 0.5rem;
+        font-size: 0.74rem;
+    }
+
+    .agenda-encontros {
+        gap: 2.15rem;
+    }
+
+    .cabecalho-mes-encontros {
+        gap: 0.75rem;
+    }
+
+    .card-encontro {
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 0.9rem;
+        padding: 1rem;
+        border-radius: 18px;
+    }
+
+    .card-encontro-data {
+        min-height: 74px;
+        padding: 0.65rem 0.45rem;
+        border-radius: 14px;
+        align-self: start;
+    }
+
+    .card-encontro-dia {
+        font-size: 1.65rem;
+    }
+
+    .card-encontro-mes {
+        font-size: 0.62rem;
+    }
+
+    .card-encontro-titulo {
+        font-size: 1.06rem;
+        line-height: 1.28;
+    }
+
+    .card-encontro-resumo {
+        font-size: 0.81rem;
+    }
+
+    .card-encontro-meta {
+        gap: 0.25rem 0.85rem;
+        font-size: 0.76rem;
+    }
+
+    .card-encontro-acao {
+        display: none;
+    }
+
+    .modal-encontro {
+        width: calc(100% - 1.2rem);
+        border-radius: 22px;
+    }
+
+    .modal-encontro-topo {
+        padding: 1.05rem 1.15rem 0.75rem;
+    }
+
+    .modal-encontro-figura {
+        margin: 0 1.15rem 0.2rem;
+    }
+
+    .modal-encontro-conteudo {
+        padding: 0.65rem 1.15rem 1.25rem;
+    }
+
+    .modal-encontro-grade-info {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .modal-encontro-rodape {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-copiar-encontro,
+    .btn-fechar-modal-acao {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .filtro-periodo-encontros {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .pilula-periodo {
+        padding: 0.35rem 0.55rem;
+        font-size: 0.7rem;
+    }
+}
