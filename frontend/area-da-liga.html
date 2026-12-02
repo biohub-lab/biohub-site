@@ -45,7 +45,7 @@
                 <p class="intro">Entre com sua matrícula para acessar o espaço dos membros da BioHub.</p>
             </div>
 
-            <form id="login-form" novalidate>
+            <form id="login-form" method="post" novalidate>
                 <div id="login-message" class="login-alert" role="alert" aria-live="assertive" aria-atomic="true" hidden>
                     <svg class="icon-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="9.5"></circle>
@@ -73,10 +73,16 @@
                     <label for="password">Senha</label>
                     <div class="password-field">
                         <input type="password" name="password" id="password" maxlength="32" autocomplete="current-password" placeholder="Digite sua senha" required>
-                        <button type="button" id="visible-password-btn" aria-controls="password" aria-pressed="false">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <button type="button" id="visible-password-btn" aria-controls="password" aria-pressed="false" aria-label="Mostrar senha">
+                            <svg class="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
                                 <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.4 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                                <path d="m1 1 22 22"></path>
                             </svg>
                             <span class="visually-hidden">Mostrar</span>
                         </button>

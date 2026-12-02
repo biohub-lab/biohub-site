@@ -340,6 +340,18 @@ button {
     height: 20px;
 }
 
+#visible-password-btn .icon-eye-off {
+    display: none;
+}
+
+#visible-password-btn[aria-pressed="true"] .icon-eye-open {
+    display: none;
+}
+
+#visible-password-btn[aria-pressed="true"] .icon-eye-off {
+    display: block;
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;

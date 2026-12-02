@@ -51,6 +51,7 @@ botaoOlho.addEventListener("click", () => {
     const mostrando = campoSenha.type === "text";
     campoSenha.type = mostrando ? "password" : "text";
     botaoOlho.setAttribute("aria-pressed", String(!mostrando));
+    botaoOlho.setAttribute("aria-label", mostrando ? "Mostrar senha" : "Ocultar senha");
     botaoOlho.querySelector(".visually-hidden").textContent = mostrando ? "Mostrar" : "Ocultar";
 });
 
@@ -99,7 +100,14 @@ form.addEventListener("submit", async (evento) => {
             //! DESLOGA PRA NAO FICAR LOGADO PELA METADE
             await signOut(auth);
         }
-        mostrarMensagem("error", erro.message);
+        const localSemFlask = ["localhost", "127.0.0.1"].includes(location.hostname)
+            && erro instanceof ApiErro && erro.codigo === "REDE";
+        mostrarMensagem(
+            "error",
+            localSemFlask
+                ? "Autenticado no Firebase, mas a API local (127.0.0.1:5000) não está rodando. Inicie o backend Flask (python backend/app.py) ou acesse pelo link da Vercel."
+                : erro.message
+        );
     }
 });
 
