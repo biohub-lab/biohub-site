@@ -13,7 +13,28 @@ const selArea = document.getElementById('filtro-area');
 const selOrdem = document.getElementById('filtro-ordem');
 const btnLimpar = document.getElementById('filtro-limpar');
 
+const seletorArea = document.getElementById('seletor-area');
+const btnArea = document.getElementById('btn-filtro-area');
+const menuArea = document.getElementById('menu-filtro-area');
+
+const seletorOrdem = document.getElementById('seletor-ordem');
+const btnOrdem = document.getElementById('btn-filtro-ordem');
+const menuOrdem = document.getElementById('menu-filtro-ordem');
+
+const painelOverlay = document.getElementById('painel-artigo-overlay');
+const painelFechar = document.getElementById('painel-artigo-fechar');
+const painelCancelar = document.getElementById('painel-artigo-cancelar');
+const painelCapa = document.getElementById('painel-artigo-capa');
+const painelImg = document.getElementById('painel-artigo-img');
+const painelIcone = document.getElementById('painel-artigo-icone');
+const painelCategoria = document.getElementById('painel-artigo-categoria');
+const painelData = document.getElementById('painel-artigo-data');
+const painelTitulo = document.getElementById('painel-artigo-titulo');
+const painelResumo = document.getElementById('painel-artigo-resumo');
+const painelConfirmar = document.getElementById('painel-artigo-confirmar');
+
 let artigosCache = [];
+let ultimoFoco = null;
 
 function normalizar(texto = '') {
   return String(texto)
@@ -48,6 +69,108 @@ function atualizarEstado(mensagem) {
   estadoEl.hidden = false;
 }
 
+function aplicarCapaArtigo(imgEl, iconeEl, imagemUrl, altTexto) {
+  if (!imgEl || !iconeEl) return;
+  const url = imagemUrl ? String(imagemUrl).trim() : '';
+
+  const mostrarFrasco = () => {
+    imgEl.hidden = true;
+    imgEl.removeAttribute('src');
+    imgEl.alt = '';
+    iconeEl.hidden = false;
+  };
+
+  if (!url) {
+    imgEl.onerror = null;
+    mostrarFrasco();
+    return;
+  }
+
+  imgEl.hidden = false;
+  iconeEl.hidden = true;
+  imgEl.alt = altTexto;
+  imgEl.onerror = () => {
+    imgEl.onerror = null;
+    mostrarFrasco();
+  };
+  imgEl.src = url;
+}
+
+function abrirPainelArtigo(infoBanco) {
+  if (!painelOverlay) return;
+
+  const titulo = infoBanco.titulo ? infoBanco.titulo.trim() : '';
+  const areaLimpa = infoBanco.categoria ? infoBanco.categoria.trim() : '';
+  const destino = infoBanco.link_artigo ? String(infoBanco.link_artigo).trim() : '';
+
+  if (painelCapa && painelImg) {
+    painelCapa.hidden = false;
+    aplicarCapaArtigo(
+      painelImg,
+      painelIcone,
+      infoBanco.imagem,
+      titulo ? `Capa do artigo: ${titulo}` : 'Capa do artigo'
+    );
+  }
+
+  if (painelCategoria) {
+    painelCategoria.textContent = areaLimpa;
+  }
+
+  if (painelData) {
+    painelData.textContent = formatarData(infoBanco.created_at);
+    if (infoBanco.created_at) {
+      painelData.setAttribute('datetime', infoBanco.created_at);
+    } else {
+      painelData.removeAttribute('datetime');
+    }
+  }
+
+  if (painelTitulo) {
+    painelTitulo.textContent = titulo;
+  }
+
+  if (painelResumo) {
+    painelResumo.textContent = infoBanco.sub_titulo ?? '';
+  }
+
+  if (painelConfirmar) {
+    const linkValido = destino && destino !== '#';
+    painelConfirmar.href = linkValido ? destino : '#';
+    painelConfirmar.classList.toggle('desabilitado', !linkValido);
+    painelConfirmar.setAttribute('aria-disabled', String(!linkValido));
+
+    if (linkValido && /^https?:\/\//i.test(destino)) {
+      painelConfirmar.target = '_blank';
+      painelConfirmar.rel = 'noopener noreferrer';
+      painelConfirmar.textContent = 'Confirmar e acessar link →';
+    } else if (linkValido) {
+      painelConfirmar.removeAttribute('target');
+      painelConfirmar.removeAttribute('rel');
+      painelConfirmar.textContent = 'Confirmar e acessar link →';
+    } else {
+      painelConfirmar.removeAttribute('target');
+      painelConfirmar.removeAttribute('rel');
+      painelConfirmar.textContent = 'Link indisponível';
+    }
+  }
+
+  ultimoFoco = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  painelOverlay.hidden = false;
+  document.body.classList.add('painel-aberto');
+  painelFechar?.focus();
+}
+
+function fecharPainelArtigo() {
+  if (!painelOverlay || painelOverlay.hidden) return;
+  painelOverlay.hidden = true;
+  document.body.classList.remove('painel-aberto');
+  if (ultimoFoco && typeof ultimoFoco.focus === 'function') {
+    ultimoFoco.focus();
+  }
+  ultimoFoco = null;
+}
+
 function criarCard(infoBanco) {
   const card = document.createElement('article');
   card.className = 'cartao-artigo';
@@ -55,6 +178,9 @@ function criarCard(infoBanco) {
     <a href="#" class="cartao-artigo-link">
       <div class="cartao-artigo-capa">
         <img src="" alt="" loading="lazy">
+        <span class="artigo-capa-icone" aria-hidden="true" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6.5L4.5 18A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.8-3L15 9.5V3"/><path d="M8 3h8"/><path d="M7 15h10"/></svg>
+        </span>
       </div>
       <div class="cartao-artigo-info">
         <div>
@@ -74,6 +200,7 @@ function criarCard(infoBanco) {
   const titulo = infoBanco.titulo ? infoBanco.titulo.trim() : '';
   const link = card.querySelector('a');
   const img = card.querySelector('img');
+  const icone = card.querySelector('.artigo-capa-icone');
   const timeEl = card.querySelector('time');
 
   card.querySelector('h3').textContent = titulo;
@@ -81,14 +208,18 @@ function criarCard(infoBanco) {
 
   const destino = infoBanco.link_artigo ? String(infoBanco.link_artigo).trim() : '#';
   link.href = destino || '#';
-  if (/^https?:\/\//i.test(destino)) {
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-  }
+  link.addEventListener('click', (evento) => {
+    evento.preventDefault();
+    abrirPainelArtigo(infoBanco);
+  });
 
-  img.src = infoBanco.imagem ?? '';
-  img.alt = titulo ? `Capa do artigo: ${titulo}` : 'Capa do artigo';
-  card.querySelector('span').textContent = areaLimpa ? `${areaLimpa} · ` : '';
+  aplicarCapaArtigo(
+    img,
+    icone,
+    infoBanco.imagem,
+    titulo ? `Capa do artigo: ${titulo}` : 'Capa do artigo'
+  );
+  card.querySelector('.cartao-artigo-meta span').textContent = areaLimpa ? `${areaLimpa} · ` : '';
 
   timeEl.textContent = formatarData(infoBanco.created_at);
   if (infoBanco.created_at) {
@@ -100,6 +231,130 @@ function criarCard(infoBanco) {
   card.dataset.titulo = titulo;
 
   return card;
+}
+
+function criarOpcaoMenu(valor, rotulo, subtitulo) {
+  const li = document.createElement('li');
+  li.className = 'opcao-ordenacao';
+  li.setAttribute('role', 'option');
+  li.tabIndex = -1;
+  li.dataset.valor = valor;
+  li.setAttribute('aria-selected', 'false');
+
+  li.innerHTML = `
+    <span class="opcao-ordenacao-icone" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+      </svg>
+    </span>
+    <span class="opcao-ordenacao-textos">
+      <strong></strong>
+      <small></small>
+    </span>
+    <span class="opcao-ordenacao-check" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span>
+  `;
+
+  li.querySelector('strong').textContent = rotulo;
+  const smallEl = li.querySelector('small');
+  if (subtitulo) {
+    smallEl.textContent = subtitulo;
+  } else {
+    smallEl.remove();
+  }
+
+  return li;
+}
+
+function atualizarDropbox(selectEl, btnEl, menuEl) {
+  if (!selectEl || !btnEl || !menuEl) return;
+  const valor = selectEl.value;
+  const opcaoSelect = [...selectEl.options].find((opt) => opt.value === valor);
+  if (opcaoSelect) {
+    btnEl.textContent = opcaoSelect.textContent;
+  }
+
+  menuEl.querySelectorAll('.opcao-ordenacao').forEach((item) => {
+    const ativo = item.dataset.valor === valor;
+    item.classList.toggle('ativo', ativo);
+    item.setAttribute('aria-selected', String(ativo));
+  });
+}
+
+function fecharMenusFiltro(excetoMenu = null) {
+  [
+    { menu: menuArea, btn: btnArea },
+    { menu: menuOrdem, btn: btnOrdem },
+  ].forEach(({ menu, btn }) => {
+    if (!menu || menu === excetoMenu || menu.hidden) return;
+    menu.hidden = true;
+    btn?.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function abrirMenuFiltro(btnEl, menuEl) {
+  if (!menuEl) return;
+  fecharMenusFiltro(menuEl);
+  menuEl.hidden = false;
+  btnEl?.setAttribute('aria-expanded', 'true');
+  const selecionada = menuEl.querySelector('.opcao-ordenacao.ativo') || menuEl.querySelector('.opcao-ordenacao');
+  selecionada?.focus();
+}
+
+function configurarDropbox(containerEl, selectEl, btnEl, menuEl) {
+  if (!containerEl || !selectEl || !btnEl || !menuEl) return;
+
+  btnEl.addEventListener('click', () => {
+    if (menuEl.hidden) {
+      abrirMenuFiltro(btnEl, menuEl);
+    } else {
+      fecharMenusFiltro();
+    }
+  });
+
+  btnEl.addEventListener('keydown', (evento) => {
+    if (evento.key === 'ArrowDown' || evento.key === 'Enter' || evento.key === ' ') {
+      evento.preventDefault();
+      abrirMenuFiltro(btnEl, menuEl);
+    }
+  });
+
+  menuEl.addEventListener('click', (evento) => {
+    const opcao = evento.target.closest('.opcao-ordenacao');
+    if (!opcao) return;
+    selectEl.value = opcao.dataset.valor ?? '';
+    atualizarDropbox(selectEl, btnEl, menuEl);
+    fecharMenusFiltro();
+    btnEl.focus();
+    aplicarFiltros();
+  });
+
+  menuEl.addEventListener('keydown', (evento) => {
+    const opcoes = [...menuEl.querySelectorAll('.opcao-ordenacao')];
+    if (!opcoes.length) return;
+    const indice = opcoes.indexOf(document.activeElement);
+
+    if (evento.key === 'ArrowDown') {
+      evento.preventDefault();
+      opcoes[(indice + 1) % opcoes.length].focus();
+    } else if (evento.key === 'ArrowUp') {
+      evento.preventDefault();
+      opcoes[(indice - 1 + opcoes.length) % opcoes.length].focus();
+    } else if (evento.key === 'Enter' || evento.key === ' ') {
+      const focoAtual = document.activeElement.closest('.opcao-ordenacao');
+      if (focoAtual) {
+        evento.preventDefault();
+        focoAtual.click();
+      }
+    } else if (evento.key === 'Escape') {
+      evento.preventDefault();
+      fecharMenusFiltro();
+      btnEl.focus();
+    }
+  });
 }
 
 function popularAreas(artigos) {
@@ -131,6 +386,15 @@ function popularAreas(artigos) {
 
   if ([...selArea.options].some((opt) => opt.value === valorAtual)) {
     selArea.value = valorAtual;
+  }
+
+  if (menuArea) {
+    const itensMenu = [criarOpcaoMenu('todas', 'Todas as áreas', 'Exibir todas as publicações')];
+    areasOrdenadas.forEach(([chave, rotulo]) => {
+      itensMenu.push(criarOpcaoMenu(chave, rotulo));
+    });
+    menuArea.replaceChildren(...itensMenu);
+    atualizarDropbox(selArea, btnArea, menuArea);
   }
 }
 
@@ -222,16 +486,56 @@ pesquisaInput?.addEventListener('input', aplicarFiltros);
 selArea?.addEventListener('change', aplicarFiltros);
 selOrdem?.addEventListener('change', aplicarFiltros);
 
+configurarDropbox(seletorArea, selArea, btnArea, menuArea);
+configurarDropbox(seletorOrdem, selOrdem, btnOrdem, menuOrdem);
+
+document.addEventListener('click', (evento) => {
+  if (
+    !seletorArea?.contains(evento.target) &&
+    !seletorOrdem?.contains(evento.target)
+  ) {
+    fecharMenusFiltro();
+  }
+});
+
 btnLimpar?.addEventListener('click', () => {
   if (pesquisaInput) pesquisaInput.value = '';
   if (selArea) selArea.value = 'todas';
   if (selOrdem) selOrdem.value = 'recentes';
+  atualizarDropbox(selArea, btnArea, menuArea);
+  atualizarDropbox(selOrdem, btnOrdem, menuOrdem);
+  fecharMenusFiltro();
   aplicarFiltros();
 });
 
 formPesquisa?.addEventListener('submit', (evento) => {
   evento.preventDefault();
   aplicarFiltros();
+});
+
+painelFechar?.addEventListener('click', fecharPainelArtigo);
+painelCancelar?.addEventListener('click', fecharPainelArtigo);
+
+painelOverlay?.addEventListener('click', (evento) => {
+  if (evento.target === painelOverlay) {
+    fecharPainelArtigo();
+  }
+});
+
+painelConfirmar?.addEventListener('click', (evento) => {
+  if (painelConfirmar.classList.contains('desabilitado')) {
+    evento.preventDefault();
+    return;
+  }
+  if (painelConfirmar.target === '_blank') {
+    fecharPainelArtigo();
+  }
+});
+
+document.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape' && painelOverlay && !painelOverlay.hidden) {
+    fecharPainelArtigo();
+  }
 });
 
 carregarArtigos();
