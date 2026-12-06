@@ -1062,3 +1062,83 @@ a:focus-visible {
         align-items: flex-start;
     }
 }
+
+/* ==========================================================
+   BARRA DE NAVEGACAO MOBILE (Alexandre)
+   No desktop fica oculta. No celular substitui o cabecalho,
+   mas SO nas paginas que tem a barra (as outras mantem o menu).
+   ========================================================== */
+
+.barra-navegacao-mobile {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    body:has(.barra-navegacao-mobile) {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body:has(.barra-navegacao-mobile) .cabecalho {
+        display: none;
+    }
+
+    .nome-faixa {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .barra-navegacao-mobile {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 200;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        gap: 0.15rem;
+        padding: 0.3rem 0.35rem max(0.45rem, env(safe-area-inset-bottom, 0px));
+        background-color: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--lilas-suave);
+        box-shadow: 0 -8px 26px rgba(52, 21, 57, 0.09);
+    }
+
+    .item-nav-mobile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        min-height: 52px;
+        padding: 0.25rem 0.15rem;
+        border-radius: 14px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--texto-suave);
+        transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .item-nav-mobile svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .item-nav-mobile[aria-current="page"] {
+        background-color: var(--nevoa-verde);
+        color: var(--verde-manguezal);
+        font-weight: 700;
+    }
+}
+
+@media (max-width: 360px) {
+    .item-nav-mobile {
+        font-size: 0.6rem;
+    }
+}
