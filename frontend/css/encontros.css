@@ -43,3 +43,40 @@
     --sombra-cartao: 0 14px 30px rgba(52, 21, 57, 0.14);
 }
 
+
+.hero_encontros {
+    min-height: 100vw;
+}
+
+.pagina_encontros {
+    padding: 4rem var(--margem-lateral ) 6rem;
+}
+
+
+
+
+.cabecalho-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.sobretitulo {
+    margin-bottom: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--roxo-medio);
+}
+
+.cabecalho-secao h2 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--roxo-escuro);
+}
+
