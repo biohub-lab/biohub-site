@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="BioHub: artigos científicos, notícias e encontros da Liga Acadêmica de Biotecnologia da UniALFA">
     <title>BioHub - Liga Acadêmica de Biotecnologia</title>
 
@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
@@ -126,43 +127,9 @@
                 <a href="noticias.html" class="link-secao">Ver todas &rarr;</a>
             </div>
 
-            <div class="grid-noticias">
-
-                <article class="cartao-noticia destaque">
-                    <a href="noticias.html" class="cartao-noticia-link">
-                        <img src="img/Congresso de Biomedicina UniALFA.png" alt="Estudantes reunidos em um auditório durante um congresso">
-                        <div class="cartao-noticia-corpo">
-                            <span class="categoria categoria-congresso">Congresso</span>
-                            <h3>Inscrições abertas para o III Congresso de Biomedicina</h3>
-                            <p>Submissão de trabalhos científicos até 20 de novembro.</p>
-                            <p class="meta"><time datetime="2026-10-10">10 out 2026</time></p>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="cartao-noticia">
-                    <a href="noticias.html" class="cartao-noticia-link">
-                        <img src="img/Espaço UniALFA de Estudo Colaborativo.png" alt="Estudantes caminhando em área verde do campus">
-                        <div class="cartao-noticia-corpo">
-                            <span class="categoria categoria-representacao">Representação</span>
-                            <h3>Nova sala de estudos colaborativos é inaugurada no campus</h3>
-                            <p class="meta"><time datetime="2026-10-08">08 out 2026</time></p>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="cartao-noticia">
-                    <a href="noticias.html" class="cartao-noticia-link">
-                        <img src="img/Resultado do Processo Seletivo UniALFA 2026.2.png" alt="Aluna realizando pipetagem em laboratório">
-                        <div class="cartao-noticia-corpo">
-                            <span class="categoria categoria-liga">Liga acadêmica</span>
-                            <h3>Resultado do processo seletivo para novos membros 2026.2</h3>
-                            <p class="meta"><time datetime="2026-09-15">15 set 2026</time></p>
-                        </div>
-                    </a>
-                </article>
-
-            </div>
+            <!-- Preenchido pelo main.js com as 3 últimas notícias do banco -->
+            <div class="grid-noticias" id="grid-noticias-home"></div>
+            <p class="mensagem-estado" id="mensagem-noticias-home">Carregando notícias...</p>
         </section>
 
         <!-- ===== PRÓXIMOS ENCONTROS (mistura dos dois) ===== -->
@@ -219,6 +186,30 @@
         </section>
 
     </main>
+
+    <!-- Barra de ícones mobile (igual nas outras páginas; o CSS dela fica no style.css) -->
+    <nav class="barra-navegacao-mobile" aria-label="Navegação principal móvel">
+        <a href="index.html" class="item-nav-mobile" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5 10v10h14V10"/></svg>
+            <span>Início</span>
+        </a>
+        <a href="noticias.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <span>Notícias</span>
+        </a>
+        <a href="artigos.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
+            <span>Artigos</span>
+        </a>
+        <a href="encontros.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+            <span>Encontros</span>
+        </a>
+        <a href="area-da-liga.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 3.5-7 8-7s7 2 8 7"/></svg>
+            <span>Liga</span>
+        </a>
+    </nav>
 
     <!-- ===== RODAPÉ (o melhor dos dois) ===== -->
     <footer class="rodape">

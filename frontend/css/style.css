@@ -1142,3 +1142,18 @@ a:focus-visible {
         font-size: 0.6rem;
     }
 }
+
+
+/* ==========================================================
+   MENSAGEM DE ESTADO (carregando / vazio / erro)
+   Usada na Home; as abas usam a delas (.sem-resultados)
+   ========================================================== */
+
+.mensagem-estado {
+    padding: 2.5rem 1.5rem;
+    border: 1px dashed var(--lilas-suave);
+    border-radius: var(--raio-cartao);
+    background-color: var(--branco);
+    color: var(--texto-suave);
+    text-align: center;
+}
