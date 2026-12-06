@@ -319,6 +319,12 @@ def listar_posts():
     return jsonify([mostrar_post(linha) for linha in resposta.data])
 
 
+#? PAGINA DE LEITURA: UM POST SO, PUBLICO COMO A LISTA. O uuid NAO CASA COM /foto-url
+@app.get("/api/posts/<uuid:post_id>")
+def ver_post(post_id):
+    return jsonify(mostrar_post(buscar_post(post_id)))
+
+
 #? O CELULAR MANDA A FOTO DIRETO PRO STORAGE COM ESSE LINK. NAO PASSA PELA VERCEL
 @app.post("/api/posts/foto-url")
 @exige_login
