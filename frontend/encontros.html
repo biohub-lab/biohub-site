@@ -2,10 +2,153 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Encontros</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Próximos encontros, palestras e workshops da Liga Acadêmica de Biotecnologia (LAB) da UniALFA.">
+    <title>Encontros — BioHub-LAB</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/encontros.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-    
-</body>
+
+    <div class="faixa-superior" id="topo">
+        <span class="ponto-verde" aria-hidden="true"></span>
+        <strong>BioHub-LAB</strong>
+        <span class="nome-faixa">Liga Acadêmica de Biotecnologia</span>
+    </div>
+
+    <header class="cabecalho">
+        <a href="index.html" class="logo" aria-label="BioHub-LAB, ir para o início">
+            <img src="img/Logo Oficial - BioHub.jpeg" alt="" class="logo-img">
+            <span class="logo-nome">BioHub</span>
+        </a>
+
+        <nav class="menu menu-desktop" aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="noticias.html">Notícias</a></li>
+                <li><a href="artigos.html">Artigos</a></li>
+                <li><a href="encontros.html" aria-current="page">Encontros</a></li>
+            </ul>
+        </nav>
+
+        <a href="area-da-liga.html" class="botao-area-liga">Área da Liga &rarr;</a>
+    </header>
+
+    <main class="pagina-encontros">
+        <section class="encontros-cabecalho" aria-labelledby="titulo-pagina-encontros">
+            <div class="encontros-cabecalho-texto">
+                <p class="sobretitulo">Agenda da Liga &middot; UniALFA</p>
+                <h1 id="titulo-pagina-encontros">Encontros que aproximam a ciência</h1>
+                <p>Acompanhe palestras, oficinas e momentos de troca promovidos pela Liga Acadêmica de Biotecnologia.</p>
+                <a class="encontros-cta" href="#proximos-encontros">Ver próximos encontros <span aria-hidden="true">&darr;</span></a>
+            </div>
+        </section>
+
+        <div class="encontros-layout">
+            <div class="encontros-conteudo">
+                <section class="encontros-busca" aria-label="Pesquisar encontros">
+                    <label for="busca-encontros" class="apenas-leitor-tela">Pesquisar encontros por título, assunto ou local</label>
+                    <svg class="icone-busca-encontros" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input type="search" id="busca-encontros" placeholder="Pesquisar encontros..." autocomplete="off">
+                    <button type="button" id="limpar-busca-encontros" aria-label="Limpar pesquisa" hidden>&times;</button>
+                </section>
+
+                <section class="encontros-secao" id="proximos-encontros">
+            <div class="encontros-secao-topo">
+                <div>
+                    <p class="sobretitulo">Não perca</p>
+                    <h2>Próximos encontros</h2>
+                    <p>Veja a programação e confirme sua presença.</p>
+                </div>
+                <span class="encontros-contagem" id="contador-proximos">Carregando...</span>
+            </div>
+            <div class="encontros-lista" id="lista-encontros" aria-live="polite"></div>
+                </section>
+
+                <section class="encontros-secao encontros-realizados" id="encontros-realizados">
+            <div class="encontros-secao-topo">
+                <div>
+                    <p class="sobretitulo">Nossa trajetória</p>
+                    <h2>Encontros realizados</h2>
+                    <p>Relembre atividades que já fizeram parte da nossa história.</p>
+                </div>
+            </div>
+            <div class="encontros-lista" id="lista-realizados" aria-live="polite"></div>
+                </section>
+                <p class="encontros-status" id="status-encontros" role="status">Carregando a programação...</p>
+            </div>
+
+            <aside class="encontros-lateral" aria-label="Mais informações">
+                <section class="painel-explore-encontros">
+                    <h2>Explore o BioHub</h2>
+                    <a href="artigos.html">Artigos científicos <span aria-hidden="true">&rarr;</span></a>
+                    <a href="encontros.html">Próximos encontros <span aria-hidden="true">&rarr;</span></a>
+                    <a href="area-da-liga.html">Área da Liga <span aria-hidden="true">&rarr;</span></a>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <nav class="barra-navegacao-mobile" aria-label="Navegação principal móvel">
+        <a href="index.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5 10v10h14V10"/></svg>
+            <span>Início</span>
+        </a>
+        <a href="noticias.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <span>Notícias</span>
+        </a>
+        <a href="artigos.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
+            <span>Artigos</span>
+        </a>
+        <a href="encontros.html" class="item-nav-mobile" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+            <span>Encontros</span>
+        </a>
+        <a href="area-da-liga.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 3.5-7 8-7s7 2 8 7"/></svg>
+            <span>Liga</span>
+        </a>
+    </nav>
+
+    <footer class="rodape">
+        <div class="rodape-topo">
+            <div class="rodape-marca">
+                <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia" class="rodape-logo">
+                <div>
+                    <p class="rodape-titulo">BioHub-LAB</p>
+                    <p>Liga Acadêmica de Biotecnologia &middot; UniALFA</p>
+                    <p>email-exemplo@biohub.com &middot; @lab-unialfa</p>
+                </div>
+            </div>
+            <p class="rodape-descricao">
+                Ciência que conecta, conhecimento que transforma. Um espaço para compartilhar descobertas e fortalecer a comunidade acadêmica.
+            </p>
+        </div>
+
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="index.html">Início</a>
+            <a href="noticias.html">Notícias</a>
+            <a href="artigos.html">Artigos</a>
+            <a href="encontros.html" aria-current="page">Encontros</a>
+        </nav>
+
+        <div class="rodape-final">
+            <p class="direitos">&copy; 2026 Projeto BioHub-LAB &middot; Todos os Direitos Reservados</p>
+            <a href="#topo" class="voltar-topo">Voltar ao topo &uarr;</a>
+        </div>
+    </footer>
+
+    <script type="module" src="js/encontros.js"></script>\n</body>
 </html>
