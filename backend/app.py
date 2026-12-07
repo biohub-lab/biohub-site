@@ -492,5 +492,16 @@ def redefinir_senha(uid):
     return jsonify(mensagem="Senha redefinida.")
 
 
+#? ROTA SODE NUMEROS, NADA DE DADOS DOS ALUNOS. CHAVE ADMIN PRA CONTAR SEM DEPENDER DE RLS
+@app.get("/api/estatisticas")
+def estatisticas():
+    banco = get_supabase_admin()
+    noticias = banco.table("posts").select("id", count="exact").eq("tipo", "noticia").limit(1).execute()
+    alunos = banco.table("usuarios").select("uid", count="exact").eq("ativo", True).limit(1).execute()
+    resposta = jsonify(noticias=noticias.count, alunos=alunos.count)
+    resposta.headers["Cache-Control"] = "no-store"
+    return resposta
+
+
 if __name__ == "__main__":
     app.run(debug=True)
