@@ -111,3 +111,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     carregar();
 })();
+
+
+/* 
+   HOME:! NUMEROS DA BARRA (NOTICIAS E ALUNOS) VINDOS DA API
+   ESSA E UMA FUNCCAO QUE CHAMA A api.js PARA MOSTRAS OS DADOS A TELA(INDEX.HTML)
+ */
+(function () {
+    const numeros = document.querySelectorAll("[data-estatistica]");
+    if (numeros.length === 0) return;
+
+    //? 2 DIGITOS COMO NO DESIGN (08, 06). PASSOU DE 99 MOSTRA NORMAL
+    const formatar = (n) => String(n).padStart(2, "0");
+
+    async function carregar() {
+        try {
+            const { chamarApi } = await import("./api.js");
+            const dados = await chamarApi("/api/estatisticas");
+            numeros.forEach((el) => {
+                const valor = dados[el.dataset.estatistica];
+                if (typeof valor === "number") el.textContent = formatar(valor);
+            });
+        } catch (erro) {
+            //? FALHOU: FICA O "—" DO HTML, SEM NUMERO INVENTADO
+            console.error(erro);
+        }
+    }
+
+    carregar();
+})();
