@@ -498,7 +498,9 @@ def estatisticas():
     banco = get_supabase_admin()
     noticias = banco.table("posts").select("id", count="exact").eq("tipo", "noticia").limit(1).execute()
     alunos = banco.table("usuarios").select("uid", count="exact").eq("ativo", True).limit(1).execute()
-    resposta = jsonify(noticias=noticias.count, alunos=alunos.count)
+    encontros = banco.table("posts").select("id", count="exact").eq("tipo", "encontro").limit(1).execute()
+    artigos = banco.table("posts").select("id", count="exact").eq("tipo","artigo").limit(1).execute()
+    resposta = jsonify(noticias=noticias.count, alunos=alunos.count, encontros=encontros.count, artigos=artigos.count )
     resposta.headers["Cache-Control"] = "no-store"
     return resposta
 
