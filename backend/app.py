@@ -319,6 +319,12 @@ def listar_posts():
     return jsonify([mostrar_post(linha) for linha in resposta.data])
 
 
+#? PAGINA DE LEITURA: UM POST SO, PUBLICO COMO A LISTA. O uuid NAO CASA COM /foto-url
+@app.get("/api/posts/<uuid:post_id>")
+def ver_post(post_id):
+    return jsonify(mostrar_post(buscar_post(post_id)))
+
+
 #? O CELULAR MANDA A FOTO DIRETO PRO STORAGE COM ESSE LINK. NAO PASSA PELA VERCEL
 @app.post("/api/posts/foto-url")
 @exige_login
@@ -484,6 +490,19 @@ def redefinir_senha(uid):
     except firebase_auth.UserNotFoundError:
         raise ErroApi("Esse membro não tem login no Firebase.", 404)
     return jsonify(mensagem="Senha redefinida.")
+
+
+#? ROTA SODE NUMEROS, NADA DE DADOS DOS ALUNOS. CHAVE ADMIN PRA CONTAR SEM DEPENDER DE RLS
+@app.get("/api/estatisticas")
+def estatisticas():
+    banco = get_supabase_admin()
+    noticias = banco.table("posts").select("id", count="exact").eq("tipo", "noticia").limit(1).execute()
+    alunos = banco.table("usuarios").select("uid", count="exact").eq("ativo", True).limit(1).execute()
+    encontros = banco.table("posts").select("id", count="exact").eq("tipo", "encontro").limit(1).execute()
+    artigos = banco.table("posts").select("id", count="exact").eq("tipo","artigo").limit(1).execute()
+    resposta = jsonify(noticias=noticias.count, alunos=alunos.count, encontros=encontros.count, artigos=artigos.count )
+    resposta.headers["Cache-Control"] = "no-store"
+    return resposta
 
 
 if __name__ == "__main__":
