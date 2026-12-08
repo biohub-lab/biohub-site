@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const numeros = document.querySelectorAll("[data-estatistica]");
     if (numeros.length === 0) return;
 
-    //? 2 DIGITOS COMO NO DESIGN (08, 06). PASSOU DE 99 MOSTRA NORMAL
+    //? 2 DIGITOS COMO NO DESIGN. PASSOU DE 99 MOSTRA NORMAL
     const formatar = (n) => String(n).padStart(2, "0");
 
     async function carregar() {
