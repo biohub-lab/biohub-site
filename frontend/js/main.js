@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function criarCard(n, destaque) {
         const card = document.createElement("article");
-        card.className = destaque ? "cartao-noticia destaque" : "cartao-noticia";
+        card.className = destaque ? "cartao-noticia destaque card-clicavel" : "cartao-noticia card-clicavel";
 
         const link = document.createElement("a");
         link.className = "cartao-noticia-link";

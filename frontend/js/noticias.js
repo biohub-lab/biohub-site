@@ -58,7 +58,7 @@ function criarCard(n) {
     const url = "noticia.html?id=" + encodeURIComponent(n.id);
 
     const card = document.createElement("article");
-    card.className = "noticia-item";
+    card.className = "noticia-item card-clicavel";
 
     const linkImg = document.createElement("a");
     linkImg.href = url;
@@ -74,6 +74,7 @@ function criarCard(n) {
     const h3 = document.createElement("h3");
     const linkTitulo = document.createElement("a");
     linkTitulo.href = url;
+    linkTitulo.className = "link-esticado";
     linkTitulo.textContent = n.titulo;
     h3.append(linkTitulo);
 
