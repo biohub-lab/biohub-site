@@ -12,8 +12,9 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/encontros.css">
-    <link rel="stylesheet" href="barra-pesquisa.css">
-    <script src="barra-pesquisa.js" defer></script>
+    <link rel="stylesheet" href="css/barra-pesquisa.css">
+    <script src="js/barra-pesquisa.js" defer></script>
+    <script type="module" src="js/cards-noticias.js"></script>
 </head>
 
 <body>
@@ -62,165 +63,157 @@
                     <h2 id="titulo-artigos">Encontros</h2>
                 </div>
             </div>
-
-
-
-
-            
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
 
 
             
-
-<!-- Barra de Pesquisa e Publicação (2 opções de ordenação) -->
-<section class="controles-noticias" aria-label="Buscar e ordenar postagens">
-    <div class="barra-ferramentas-noticias">
-        <div class="campo-busca-noticias">
-            <label for="busca-noticias" class="apenas-leitor-tela">Buscar postagens por título ou assunto</label>
-            <svg class="icone-busca-noticias" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-                type="search"
-                id="busca-noticias"
-                class="input-busca-noticias"
-                placeholder="Pesquisar por assunto..."
-                autocomplete="off"
-            >
-            <button
-                type="button"
-                id="btn-limpar-busca"
-                class="btn-limpar-busca"
-                aria-label="Limpar texto da busca"
-                hidden
-            >&times;</button>
-        </div>
-
-        <div class="seletor-ordenacao" id="seletor-ordenacao">
-            <button
-                type="button"
-                class="gatilho-ordenacao"
-                id="btn-ordem-noticias"
-                aria-haspopup="listbox"
-                aria-expanded="false"
-                aria-controls="menu-ordem-noticias"
-                aria-label="Ordenar por publicação: Mais recentes primeiro"
-            >
-                <span class="icone-gatilho-ordenacao" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m3 16 4 4 4-4"></path>
-                        <path d="M7 20V4"></path>
-                        <path d="M11 4h10"></path>
-                        <path d="M11 8h7"></path>
-                        <path d="M11 12h4"></path>
-                    </svg>
-                </span>
-                <span class="textos-gatilho-ordenacao">
-                    <span class="rotulo-gatilho-ordenacao">Publicação</span>
-                    <strong class="valor-gatilho-ordenacao" id="texto-ordem-atual">Mais recentes primeiro</strong>
-                </span>
-                <span class="seta-gatilho-ordenacao" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m6 9 6 6 6-6"></path>
-                    </svg>
-                </span>
-            </button>
-
-            <ul
-                class="menu-ordenacao"
-                id="menu-ordem-noticias"
-                role="listbox"
-                aria-label="Ordenar postagens por data de publicação"
-                hidden
-            >
-                <li
-                    class="opcao-ordenacao ativo"
-                    role="option"
-                    tabindex="-1"
-                    data-valor="recentes"
-                    aria-selected="true"
-                >
-                    <span class="opcao-ordenacao-icone" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 19V5"></path>
-                            <path d="m5 12 7-7 7 7"></path>
+            <!-- Barra de Pesquisa e Publicação (2 opções de ordenação) -->
+            <div class="controles-noticias" aria-label="Buscar e ordenar postagens">
+                <div class="barra-ferramentas-noticias">
+                    <div class="campo-busca-noticias">
+                        <label for="busca-noticias" class="apenas-leitor-tela">Buscar postagens por título ou assunto</label>
+                        <svg class="icone-busca-noticias" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
                         </svg>
-                    </span>
-                    <span class="opcao-ordenacao-textos">
-                        <strong>Mais recentes primeiro</strong>
-                        <small>Últimas atualizações no topo</small>
-                    </span>
-                    <span class="opcao-ordenacao-check" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 6 9 17l-5-5"></path>
-                        </svg>
-                    </span>
-                </li>
+                        <input
+                            type="search"
+                            id="busca-noticias"
+                            class="input-busca-noticias"
+                            placeholder="Pesquisar por assunto..."
+                            autocomplete="off"
+                        >
+                        <button
+                            type="button"
+                            id="btn-limpar-busca"
+                            class="btn-limpar-busca"
+                            aria-label="Limpar texto da busca"
+                            hidden
+                        >&times;</button>
+                    </div>
 
-                <li
-                    class="opcao-ordenacao"
-                    role="option"
-                    tabindex="-1"
-                    data-valor="antigas"
-                    aria-selected="false"
-                >
-                    <span class="opcao-ordenacao-icone" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 5v14"></path>
-                            <path d="m19 12-7 7-7-7"></path>
-                        </svg>
-                    </span>
-                    <span class="opcao-ordenacao-textos">
-                        <strong>Mais antigas primeiro</strong>
-                        <small>Ordem cronológica de publicação</small>
-                    </span>
-                    <span class="opcao-ordenacao-check" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 6 9 17l-5-5"></path>
-                        </svg>
-                    </span>
-                </li>
-            </ul>
-        </div>
-    </div>
-</section>
+                    <div class="seletor-ordenacao" id="seletor-ordenacao">
+                        <button
+                            type="button"
+                            class="gatilho-ordenacao"
+                            id="btn-ordem-noticias"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="menu-ordem-noticias"
+                            aria-label="Ordenar por publicação: Mais recentes primeiro"
+                        >
+                            <span class="icone-gatilho-ordenacao" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m3 16 4 4 4-4"></path>
+                                    <path d="M7 20V4"></path>
+                                    <path d="M11 4h10"></path>
+                                    <path d="M11 8h7"></path>
+                                    <path d="M11 12h4"></path>
+                                </svg>
+                            </span>
+                            <span class="textos-gatilho-ordenacao">
+                                <span class="rotulo-gatilho-ordenacao">Publicação</span>
+                                <strong class="valor-gatilho-ordenacao" id="texto-ordem-atual">Mais recentes primeiro</strong>
+                            </span>
+                            <span class="seta-gatilho-ordenacao" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m6 9 6 6 6-6"></path>
+                                </svg>
+                            </span>
+                        </button>
 
+                        <ul
+                            class="menu-ordenacao"
+                            id="menu-ordem-noticias"
+                            role="listbox"
+                            aria-label="Ordenar postagens por data de publicação"
+                            hidden
+                        >
+                            <li
+                                class="opcao-ordenacao ativo"
+                                role="option"
+                                tabindex="-1"
+                                data-valor="recentes"
+                                aria-selected="true"
+                            >
+                                <span class="opcao-ordenacao-icone" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 19V5"></path>
+                                        <path d="m5 12 7-7 7 7"></path>
+                                    </svg>
+                                </span>
+                                <span class="opcao-ordenacao-textos">
+                                    <strong>Mais recentes primeiro</strong>
+                                    <small>Últimas atualizações no topo</small>
+                                </span>
+                                <span class="opcao-ordenacao-check" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6 9 17l-5-5"></path>
+                                    </svg>
+                                </span>
+                            </li>
 
-
-
-
-            
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+                            <li
+                                class="opcao-ordenacao"
+                                role="option"
+                                tabindex="-1"
+                                data-valor="antigas"
+                                aria-selected="false"
+                            >
+                                <span class="opcao-ordenacao-icone" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 5v14"></path>
+                                        <path d="m19 12-7 7-7-7"></path>
+                                    </svg>
+                                </span>
+                                <span class="opcao-ordenacao-textos">
+                                    <strong>Mais antigas primeiro</strong>
+                                    <small>Ordem cronológica de publicação</small>
+                                </span>
+                                <span class="opcao-ordenacao-check" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6 9 17l-5-5"></path>
+                                    </svg>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </section>
+
+
+
+        <!--Alterações podem ser feitas a partir daqui-->
+        <div id="noticias-lista"></div>
+        <div id="secao-ultimas-noticias"></div>
+        <div id="mensagem-estado"></div>
+        <div id="paginacao-noticias"></div>
+        <div id=""></div>
+
+
+
+
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
 
 
 
