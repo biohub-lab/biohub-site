@@ -193,6 +193,18 @@ def health():
     return jsonify(status="ok")
 
 
+#! PING DO MONITOR: CONSULTA DE VERDADE PRO SUPABASE NAO PAUSAR
+@app.get("/api/ping")
+def ping():
+    try:
+        get_supabase().table("posts").select("id").limit(1).execute()
+        status, codigo = "ok", 200
+    except Exception:
+        app.logger.exception("Ping falhou")
+        status, codigo = "erro", 500
+    return jsonify(status=status), codigo, {"Cache-Control": "no-store"}
+
+
 def url_foto(caminho):
     if not caminho:
         return None
