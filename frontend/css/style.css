@@ -1635,6 +1635,7 @@ a:focus-visible {
     padding: 0.5rem 0.75rem;
     border-radius: 999px;
     transition: background-color 0.2s ease, color 0.2s ease;
+    
 }
 
 .filtro-limpar:hover {

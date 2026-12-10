@@ -7,19 +7,12 @@ const db = createClient(
 
 const lista = document.getElementById('lista-artigos');
 const estadoEl = document.getElementById('artigos-estado');
-const formPesquisa = document.getElementById('form-pesquisa');
-const pesquisaInput = document.getElementById('titulo_pesquisa');
 const selArea = document.getElementById('filtro-area');
-const selOrdem = document.getElementById('filtro-ordem');
 const btnLimpar = document.getElementById('filtro-limpar');
 
 const seletorArea = document.getElementById('seletor-area');
 const btnArea = document.getElementById('btn-filtro-area');
 const menuArea = document.getElementById('menu-filtro-area');
-
-const seletorOrdem = document.getElementById('seletor-ordem');
-const btnOrdem = document.getElementById('btn-filtro-ordem');
-const menuOrdem = document.getElementById('menu-filtro-ordem');
 
 const painelOverlay = document.getElementById('painel-artigo-overlay');
 const painelFechar = document.getElementById('painel-artigo-fechar');
@@ -143,11 +136,11 @@ function abrirPainelArtigo(infoBanco) {
     if (linkValido && /^https?:\/\//i.test(destino)) {
       painelConfirmar.target = '_blank';
       painelConfirmar.rel = 'noopener noreferrer';
-      painelConfirmar.textContent = 'Confirmar e acessar link →';
+      painelConfirmar.textContent = 'Acessar link →';
     } else if (linkValido) {
       painelConfirmar.removeAttribute('target');
       painelConfirmar.removeAttribute('rel');
-      painelConfirmar.textContent = 'Confirmar e acessar link →';
+      painelConfirmar.textContent = 'Acessar link →';
     } else {
       painelConfirmar.removeAttribute('target');
       painelConfirmar.removeAttribute('rel');
@@ -284,20 +277,15 @@ function atualizarDropbox(selectEl, btnEl, menuEl) {
   });
 }
 
-function fecharMenusFiltro(excetoMenu = null) {
-  [
-    { menu: menuArea, btn: btnArea },
-    { menu: menuOrdem, btn: btnOrdem },
-  ].forEach(({ menu, btn }) => {
-    if (!menu || menu === excetoMenu || menu.hidden) return;
-    menu.hidden = true;
-    btn?.setAttribute('aria-expanded', 'false');
-  });
+function fecharMenusFiltro() {
+  if (!menuArea || menuArea.hidden) return;
+  menuArea.hidden = true;
+  btnArea?.setAttribute('aria-expanded', 'false');
 }
 
 function abrirMenuFiltro(btnEl, menuEl) {
   if (!menuEl) return;
-  fecharMenusFiltro(menuEl);
+  fecharMenusFiltro();
   menuEl.hidden = false;
   btnEl?.setAttribute('aria-expanded', 'true');
   const selecionada = menuEl.querySelector('.opcao-ordenacao.ativo') || menuEl.querySelector('.opcao-ordenacao');
@@ -398,43 +386,20 @@ function popularAreas(artigos) {
   }
 }
 
-function ordenarArtigos(itens) {
-  const ordem = selOrdem ? selOrdem.value : 'recentes';
-
-  return itens.slice().sort((a, b) => {
-    if (ordem === 'az') {
-      return a.titulo.localeCompare(b.titulo, 'pt-BR');
-    }
-    if (ordem === 'antigos') {
-      return a.data.localeCompare(b.data);
-    }
-    return b.data.localeCompare(a.data);
-  });
-}
-
 function aplicarFiltros() {
-  const termo = normalizar(pesquisaInput ? pesquisaInput.value : '');
   const areaSelecionada = selArea ? selArea.value : 'todas';
-
-  const ordenados = ordenarArtigos(artigosCache);
   let totalVisiveis = 0;
 
-  ordenados.forEach((item) => {
-    const combinaTexto =
-      !termo ||
-      normalizar(item.titulo).includes(termo) ||
-      normalizar(item.sub_titulo).includes(termo);
-
+  artigosCache.forEach((item) => {
     const combinaArea =
       areaSelecionada === 'todas' || item.areaNormalizada === areaSelecionada;
 
-    const visivel = combinaTexto && combinaArea;
-    item.element.classList.toggle('hide', !visivel);
-    if (visivel) totalVisiveis += 1;
+    item.element.classList.toggle('hide', !combinaArea);
+    if (combinaArea) totalVisiveis += 1;
   });
 
   if (lista) {
-    lista.replaceChildren(...ordenados.map((item) => item.element));
+    lista.replaceChildren(...artigosCache.map((item) => item.element));
     lista.hidden = totalVisiveis === 0;
   }
 
@@ -442,7 +407,7 @@ function aplicarFiltros() {
     atualizarEstado(
       artigosCache.length === 0
         ? 'Nenhum artigo publicado ainda.'
-        : 'Nenhum artigo encontrado para os filtros selecionados.'
+        : 'Nenhum artigo encontrado para a área selecionada.'
     );
   } else {
     atualizarEstado('');
@@ -482,34 +447,19 @@ async function carregarArtigos() {
   aplicarFiltros();
 }
 
-pesquisaInput?.addEventListener('input', aplicarFiltros);
 selArea?.addEventListener('change', aplicarFiltros);
-selOrdem?.addEventListener('change', aplicarFiltros);
-
 configurarDropbox(seletorArea, selArea, btnArea, menuArea);
-configurarDropbox(seletorOrdem, selOrdem, btnOrdem, menuOrdem);
 
 document.addEventListener('click', (evento) => {
-  if (
-    !seletorArea?.contains(evento.target) &&
-    !seletorOrdem?.contains(evento.target)
-  ) {
+  if (!seletorArea?.contains(evento.target)) {
     fecharMenusFiltro();
   }
 });
 
 btnLimpar?.addEventListener('click', () => {
-  if (pesquisaInput) pesquisaInput.value = '';
   if (selArea) selArea.value = 'todas';
-  if (selOrdem) selOrdem.value = 'recentes';
   atualizarDropbox(selArea, btnArea, menuArea);
-  atualizarDropbox(selOrdem, btnOrdem, menuOrdem);
   fecharMenusFiltro();
-  aplicarFiltros();
-});
-
-formPesquisa?.addEventListener('submit', (evento) => {
-  evento.preventDefault();
   aplicarFiltros();
 });
 
