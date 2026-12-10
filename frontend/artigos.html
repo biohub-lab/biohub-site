@@ -2,10 +2,255 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>artigos-BioHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Artigos científicos e publicações da Liga Acadêmica de Biotecnologia (LAB) da UniALFA.">
+    <title>Artigos | BioHub - Liga Acadêmica de Biotecnologia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/barra-pesquisa.css">
+    <link rel="stylesheet" href="css/artigos.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/barra-pesquisa.js" defer></script>
+    <script type="module" src="js/artigos.js"></script>
 </head>
 <body>
-    
+
+    <div class="faixa-superior" id="topo">
+        <span class="ponto-verde" aria-hidden="true"></span>
+        <strong>BioHub</strong>
+        <span class="nome-faixa">Liga Acadêmica de Biotecnologia</span>
+    </div>
+
+    <header class="cabecalho">
+        <a href="index.html" class="logo" aria-label="BioHub, ir para o início">
+            <img src="img/Logo Oficial - BioHub.jpeg" alt="" class="logo-img">
+            <span class="logo-nome">BioHub</span>
+        </a>
+
+        <nav class="menu menu-desktop" aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="noticias.html">Notícias</a></li>
+                <li><a href="artigos.html" aria-current="page">Artigos</a></li>
+                <li><a href="encontros.html">Encontros</a></li>
+            </ul>
+        </nav>
+
+        <a href="area-da-liga.html" class="botao-area-liga">Área da Liga &rarr;</a>
+    </header>
+
+    <main class="main_artigo">
+        <div class="cabecalho-secao">
+            <div>
+                <p class="sobretitulo">Produção científica</p>
+                <h1 id="titulo-artigos">Artigos</h1>
+            </div>
+        </div>
+
+        <section class="controles-noticias" aria-label="Buscar e ordenar artigos">
+            <div class="barra-ferramentas-noticias">
+                <div class="campo-busca-noticias">
+                    <label for="busca-artigos" class="apenas-leitor-tela">Buscar artigos por título, resumo ou autores</label>
+                    <svg class="icone-busca-noticias" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input
+                        type="search"
+                        id="busca-artigos"
+                        class="input-busca-noticias"
+                        placeholder="Pesquisar por título, resumo ou autor..."
+                        autocomplete="off"
+                    >
+                    <button
+                        type="button"
+                        id="btn-limpar-busca"
+                        class="btn-limpar-busca"
+                        aria-label="Limpar texto da busca"
+                        hidden
+                    >&times;</button>
+                </div>
+
+                <div class="seletor-ordenacao" id="seletor-ordenacao">
+                    <button
+                        type="button"
+                        class="gatilho-ordenacao"
+                        id="btn-ordem-artigos"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-controls="menu-ordem-artigos"
+                        aria-label="Ordenar por publicação: Mais recentes primeiro"
+                    >
+                        <span class="icone-gatilho-ordenacao" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m3 16 4 4 4-4"></path>
+                                <path d="M7 20V4"></path>
+                                <path d="M11 4h10"></path>
+                                <path d="M11 8h7"></path>
+                                <path d="M11 12h4"></path>
+                            </svg>
+                        </span>
+                        <span class="textos-gatilho-ordenacao">
+                            <span class="rotulo-gatilho-ordenacao">Publicação</span>
+                            <strong class="valor-gatilho-ordenacao" id="texto-ordem-atual">Mais recentes primeiro</strong>
+                        </span>
+                        <span class="seta-gatilho-ordenacao" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6"></path>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <ul
+                        class="menu-ordenacao"
+                        id="menu-ordem-artigos"
+                        role="listbox"
+                        aria-label="Ordenar artigos por data de publicação"
+                        hidden
+                    >
+                        <li
+                            class="opcao-ordenacao ativo"
+                            role="option"
+                            tabindex="-1"
+                            data-valor="recentes"
+                            aria-selected="true"
+                        >
+                            <span class="opcao-ordenacao-icone" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 19V5"></path>
+                                    <path d="m5 12 7-7 7 7"></path>
+                                </svg>
+                            </span>
+                            <span class="opcao-ordenacao-textos">
+                                <strong>Mais recentes primeiro</strong>
+                                <small>Últimas publicações no topo</small>
+                            </span>
+                            <span class="opcao-ordenacao-check" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                        </li>
+
+                        <li
+                            class="opcao-ordenacao"
+                            role="option"
+                            tabindex="-1"
+                            data-valor="antigas"
+                            aria-selected="false"
+                        >
+                            <span class="opcao-ordenacao-icone" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 5v14"></path>
+                                    <path d="m19 12-7 7-7-7"></path>
+                                </svg>
+                            </span>
+                            <span class="opcao-ordenacao-textos">
+                                <strong>Mais antigas primeiro</strong>
+                                <small>Ordem cronológica de publicação</small>
+                            </span>
+                            <span class="opcao-ordenacao-check" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6 9 17l-5-5"></path>
+                                </svg>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="main_div">
+            <section class="artigos" id="lista-artigos" aria-label="Lista de artigos publicados" hidden></section>
+            <p class="artigos-vazio" id="artigos-estado" role="status" aria-live="polite">Carregando artigos...</p>
+        </div>
+    </main>
+
+    <div class="painel-artigo-overlay" id="painel-artigo-overlay" hidden>
+        <div class="painel-artigo" role="dialog" aria-modal="true" aria-labelledby="painel-artigo-titulo">
+            <button type="button" class="painel-artigo-fechar" id="painel-artigo-fechar" aria-label="Fechar painel">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="painel-artigo-corpo">
+                <p class="painel-artigo-meta">
+                    <span class="painel-artigo-selo">Artigo científico</span>
+                    <time id="painel-artigo-data" datetime=""></time>
+                </p>
+                <h2 class="painel-artigo-titulo" id="painel-artigo-titulo"></h2>
+                <p class="painel-artigo-resumo" id="painel-artigo-resumo"></p>
+
+                <div class="painel-artigo-creditos">
+                    <p id="painel-artigo-aluno"></p>
+                    <p id="painel-artigo-orientador"></p>
+                </div>
+
+                <div class="painel-artigo-acoes">
+                    <button type="button" class="painel-artigo-cancelar" id="painel-artigo-cancelar">Voltar</button>
+                    <a class="painel-artigo-confirmar" id="painel-artigo-confirmar">Acessar link &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="barra-navegacao-mobile" aria-label="Navegação principal móvel">
+        <a href="index.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5 10v10h14V10"/></svg>
+            <span>Início</span>
+        </a>
+        <a href="noticias.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <span>Notícias</span>
+        </a>
+        <a href="artigos.html" class="item-nav-mobile" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
+            <span>Artigos</span>
+        </a>
+        <a href="encontros.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+            <span>Encontros</span>
+        </a>
+        <a href="area-da-liga.html" class="item-nav-mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 3.5-7 8-7s7 2 8 7"/></svg>
+            <span>Liga</span>
+        </a>
+    </nav>
+
+    <footer class="rodape">
+        <div class="rodape-topo">
+            <div class="rodape-marca">
+                <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia" class="rodape-logo">
+                <div>
+                    <p class="rodape-titulo">BioHub</p>
+                    <p>Liga Acadêmica de Biotecnologia &middot; UniALFA</p>
+                    <p>email-exemplo@biohub.com &middot; @lab-unialfa</p>
+                </div>
+            </div>
+            <p class="rodape-descricao">
+                Ciência que conecta, conhecimento que transforma. Um espaço para compartilhar descobertas e fortalecer a comunidade acadêmica.
+            </p>
+        </div>
+
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="index.html">Início</a>
+            <a href="noticias.html">Notícias</a>
+            <a href="artigos.html" aria-current="page">Artigos</a>
+            <a href="encontros.html">Encontros</a>
+        </nav>
+
+        <div class="rodape-final">
+            <p class="direitos">&copy; 2026 Projeto BioHub &middot; Todos os Direitos Reservados</p>
+            <a href="#topo" class="voltar-topo">Voltar ao topo &uarr;</a>
+        </div>
+    </footer>
+
 </body>
 </html>
