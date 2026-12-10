@@ -204,7 +204,7 @@ a:focus-visible {
 /* ---------- Faixa superior ---------- */
 
 .faixa-superior {
-    display: flex;
+    display: none;
     align-items: center;
     gap: 1.1rem;
     padding: 0.5rem var(--margem-lateral);
@@ -1038,6 +1038,7 @@ a:focus-visible {
 
     /* Faixa superior visível no topo mobile (Davi) */
     .faixa-superior {
+        display: flex;
         min-height: 48px;
         gap: 0.65rem;
         padding: 0.65rem 1rem;
@@ -1650,7 +1651,7 @@ a:focus-visible {
 
 .main_div {
     margin-top: 1.5rem;
-    min-height: 24rem;
+    min-height: 40rem;
 }
 
 .artigos {
