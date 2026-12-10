@@ -112,7 +112,7 @@ def tratar_erro_inesperado(erro):
     return jsonify(resposta), 500
 
 
-#? CONFERE O TOKEN NO FIREBASE E DEPOIS SE A PESSOA ESTA ATIVA NA TABELA usuarios
+#? CONFERE O TOKEN NO FIREBASE E DEPOIS SE A PESSOA ESTA ATIVA NA TABELA DOS USUARIOS
 def identificar_usuario():
     cabecalho = request.headers.get("Authorization", "")
     if not cabecalho.startswith("Bearer ") or not cabecalho[7:].strip():
@@ -187,7 +187,7 @@ def corpo_json():
 def home():
     return jsonify(mensagem="Bem vindo a API da LAB")
 
-
+#? ESSA ROTA E FEITA  PARA TESTES DO FUNCIONAMENTO DA API
 @app.route("/api/health")
 def health():
     return jsonify(status="ok")
