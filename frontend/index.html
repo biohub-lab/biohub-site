@@ -14,7 +14,7 @@
     <script src="js/main.js" defer></script>
 </head>
 
-<body>
+<body class="pagina-inicio">
 
     <!-- ===== FAIXA SUPERIOR (do colega) ===== -->
     <div class="faixa-superior">
@@ -40,6 +40,34 @@
         </nav>
 
         <a href="area-da-liga.html" class="botao-area-liga">Área da Liga &rarr;</a>
+
+        <button
+            type="button"
+            class="botao-menu-mobile"
+            id="botao-menu-mobile"
+            aria-expanded="false"
+            aria-controls="menu-dropdown-mobile"
+            aria-label="Abrir menu de navegação"
+        >
+            <svg class="icone-hamburguer" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="icone-fechar" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+        </button>
+
+        <nav class="menu-dropdown-mobile" id="menu-dropdown-mobile" aria-label="Menu mobile" hidden>
+            <a href="index.html" aria-current="page">Início</a>
+            <a href="noticias.html">Notícias</a>
+            <a href="artigos.html">Artigos</a>
+            <a href="encontros.html">Encontros</a>
+            <a href="area-da-liga.html">Liga</a>
+            <a href="area-da-liga.html" class="dropdown-area-liga">Área da Liga &rarr;</a>
+        </nav>
     </header>
 
     <main>
@@ -62,7 +90,12 @@
                         </div>
                     </div>
 
-                    <p class="hero-categoria">Liga Acadêmica de Biotecnologia &middot; UniALFA</p>
+                    <p class="hero-categoria">Liga Acadêmica de Biotecnologia &middot; Unialfa</p>
+
+                    <p class="hero-marca-mobile">
+                        <span class="hero-marca-nome">BioHub</span>
+                        <span class="hero-marca-sigla">LAB</span>
+                    </p>
 
                     <h1 class="titulo-principal">
                         Ciência que conecta.
