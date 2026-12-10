@@ -15,41 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-
-    // Controla o dropdown do menu hambúrguer mobile no header da aba Início
-    const botaoMenu = document.getElementById('botao-menu-mobile');
-    const dropdownMenu = document.getElementById('menu-dropdown-mobile');
-    if (botaoMenu && dropdownMenu) {
-        const fecharMenu = (devolverFoco = false) => {
-            if (dropdownMenu.hidden) return;
-            dropdownMenu.hidden = true;
-            botaoMenu.setAttribute('aria-expanded', 'false');
-            botaoMenu.setAttribute('aria-label', 'Abrir menu de navegação');
-            if (devolverFoco) botaoMenu.focus();
-        };
-
-        botaoMenu.addEventListener('click', (evento) => {
-            evento.stopPropagation();
-            const abrir = dropdownMenu.hidden;
-            dropdownMenu.hidden = !abrir;
-            botaoMenu.setAttribute('aria-expanded', String(abrir));
-            botaoMenu.setAttribute('aria-label', abrir ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
-        });
-
-        dropdownMenu.querySelectorAll('a').forEach((item) => {
-            item.addEventListener('click', () => fecharMenu(false));
-        });
-
-        document.addEventListener('click', (evento) => {
-            if (!dropdownMenu.hidden && !dropdownMenu.contains(evento.target) && !botaoMenu.contains(evento.target)) {
-                fecharMenu(false);
-            }
-        });
-
-        document.addEventListener('keydown', (evento) => {
-            if (evento.key === 'Escape') fecharMenu(true);
-        });
-    }
 });
 
 
