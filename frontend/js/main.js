@@ -140,3 +140,168 @@ document.addEventListener('DOMContentLoaded', () => {
 
     carregar();
 })();
+
+
+/* ==========================================================
+   HOME: GAVETA DE NAVEGACAO LATERAL (Mobile Drawer)
+   ========================================================== */
+(function () {
+    const btnAbrir = document.getElementById("btn-abrir-menu");
+    const btnFechar = document.getElementById("btn-fechar-menu");
+    const drawer = document.getElementById("drawer-navegacao");
+    const backdrop = document.getElementById("drawer-backdrop");
+    if (!btnAbrir || !drawer || !backdrop) return;
+
+    function abrirDrawer() {
+        backdrop.hidden = false;
+        // Forca reflow para animar a opacidade suavemente
+        void backdrop.offsetWidth;
+        backdrop.classList.add("visivel");
+        drawer.classList.add("aberto");
+        drawer.setAttribute("aria-hidden", "false");
+        btnAbrir.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+        if (btnFechar) btnFechar.focus();
+    }
+
+    function fecharDrawer() {
+        drawer.classList.remove("aberto");
+        backdrop.classList.remove("visivel");
+        drawer.setAttribute("aria-hidden", "true");
+        btnAbrir.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        setTimeout(() => {
+            if (!drawer.classList.contains("aberto")) {
+                backdrop.hidden = true;
+            }
+        }, 260);
+        btnAbrir.focus();
+    }
+
+    btnAbrir.addEventListener("click", abrirDrawer);
+    if (btnFechar) btnFechar.addEventListener("click", fecharDrawer);
+    backdrop.addEventListener("click", fecharDrawer);
+
+    drawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            if (drawer.classList.contains("aberto")) {
+                drawer.classList.remove("aberto");
+                backdrop.classList.remove("visivel");
+                backdrop.hidden = true;
+                drawer.setAttribute("aria-hidden", "true");
+                btnAbrir.setAttribute("aria-expanded", "false");
+                document.body.style.overflow = "";
+            }
+        });
+    });
+
+    document.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape" && drawer.classList.contains("aberto")) {
+            fecharDrawer();
+        }
+    });
+})();
+
+
+/* ==========================================================
+   HOME: PROXIMOS ENCONTROS VINDOS DA API
+   Exibe ate 2 encontros publicados ou mantem o placeholder
+   ========================================================== */
+(function () {
+    const lista = document.getElementById("lista-encontros-home");
+    if (!lista) return;
+
+    const MESES_SIGLA = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+
+    function extrairDiaMes(iso) {
+        const [, mes, dia] = String(iso || "").split("-");
+        if (!dia || !mes) return { dia: "--", mes: "---" };
+        return {
+            dia: dia.padStart(2, "0"),
+            mes: MESES_SIGLA[Number(mes) - 1] || "---"
+        };
+    }
+
+    function criarCardEncontro(e) {
+        const card = document.createElement("article");
+        card.className = "cartao-evento card-clicavel";
+
+        const { dia, mes } = extrairDiaMes(e.data_evento);
+        const time = document.createElement("time");
+        time.dateTime = e.data_evento || "";
+        time.className = "data-evento";
+
+        const spanDia = document.createElement("span");
+        spanDia.className = "dia";
+        spanDia.textContent = dia;
+
+        const spanMes = document.createElement("span");
+        spanMes.className = "mes";
+        spanMes.textContent = mes;
+        time.append(spanDia, spanMes);
+
+        const info = document.createElement("div");
+        info.className = "info-evento";
+
+        const cat = document.createElement("span");
+        cat.className = "evento-categoria";
+        cat.textContent = "Encontro";
+
+        const h3 = document.createElement("h3");
+        h3.textContent = e.titulo || "Encontro da Liga";
+
+        info.append(cat, h3);
+
+        if (e.autor && e.autor.nome) {
+            const autor = document.createElement("p");
+            autor.className = "detalhes-evento";
+            autor.textContent = e.autor.nome;
+            info.append(autor);
+        }
+
+        if (e.local) {
+            const meta = document.createElement("ul");
+            meta.className = "evento-meta";
+            const li = document.createElement("li");
+            const icone = document.createElement("span");
+            icone.className = "icone-meta";
+            icone.setAttribute("aria-hidden", "true");
+            icone.textContent = "⌖";
+            li.append(icone, " " + e.local);
+            meta.append(li);
+            info.append(meta);
+        }
+
+        const link = document.createElement("a");
+        link.href = "encontros.html";
+        link.className = "acao-evento link-esticado";
+        link.setAttribute("aria-label", "Ver detalhes: " + (e.titulo || "Encontro"));
+        link.textContent = "↗";
+
+        card.append(time, info, link);
+        return card;
+    }
+
+    async function carregarEncontros() {
+        let encontros;
+        try {
+            const { chamarApi } = await import("./api.js");
+            encontros = await chamarApi("/api/posts?tipo=encontro");
+        } catch (erro) {
+            // Mantem o placeholder limpo caso a API esteja indisponivel
+            console.error(erro);
+            return;
+        }
+
+        if (!Array.isArray(encontros) || encontros.length === 0) return;
+
+        const recentes = encontros
+            .slice()
+            .sort((a, b) => (b.data_evento || "").localeCompare(a.data_evento || ""))
+            .slice(0, 2);
+
+        lista.replaceChildren(...recentes.map(criarCardEncontro));
+    }
+
+    carregarEncontros();
+})();
