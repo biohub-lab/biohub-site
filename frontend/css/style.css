@@ -1157,3 +1157,37 @@ a:focus-visible {
     color: var(--texto-suave);
     text-align: center;
 }
+
+
+/* ---------- Card inteiro clicavel ---------- */
+
+.card-clicavel {
+    position: relative;
+}
+
+/* O ::after do link cobre o card todo */
+.link-esticado::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.card-clicavel:active {
+    transform: scale(0.98);
+}
+
+/* No teclado o contorno aparece no card inteiro */
+.link-esticado:focus-visible {
+    outline: none;
+}
+
+.link-esticado:focus-visible::after {
+    outline: 3px solid var(--roxo-medio);
+    outline-offset: -3px;
+    border-radius: var(--raio-cartao);
+}
+
+.noticia-destaque .link-esticado:focus-visible::after {
+    outline-color: var(--branco);
+}
