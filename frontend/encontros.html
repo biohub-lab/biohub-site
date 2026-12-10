@@ -14,19 +14,18 @@
     <link rel="stylesheet" href="css/encontros.css">
     <link rel="stylesheet" href="css/barra-pesquisa.css">
     <script src="js/barra-pesquisa.js" defer></script>
-    <script type="module" src="js/cards-noticias.js"></script>
+    <script type="module" src="js/cards-encontros.js"></script>
+    <script src="js/modal_encontros.js" defer></script>
 </head>
 
-<body>
+<body id="inicio">
 
-    <!-- ===== FAIXA SUPERIOR (do colega) ===== -->
     <div class="faixa-superior">
         <span class="ponto-verde" aria-hidden="true"></span>
         <strong>BioHub</strong>
         <span class="nome-faixa">Liga Acadêmica de Biotecnologia</span>
     </div>
 
-    <!-- ===== CABEÇALHO (seu, com a linha em degradê do colega) ===== -->
     <header class="cabecalho">
         <a href="index.html" class="logo" aria-label="BioHub, ir para o início">
             <img src="img/Logo Oficial - BioHub.jpeg" alt="" class="logo-img">
@@ -35,7 +34,7 @@
 
         <nav class="menu" aria-label="Menu principal">
             <ul>
-                <li><a href="index.html" >Início</a></li>
+                <li><a href="index.html">Início</a></li>
                 <li><a href="noticias.html">Notícias</a></li>
                 <li><a href="artigos.html">Artigos</a></li>
                 <li><a href="encontros.html" aria-current="page">Encontros</a></li>
@@ -45,29 +44,15 @@
         <a href="area-da-liga.html" class="botao-area-liga">Área da Liga &rarr;</a>
     </header>
 
-
-
-
-
-
-
-
-
-
-    
     <main class="hero_encontros">
         <section class="pagina_encontros">
             <div class="cabecalho-secao">
                 <div>
                     <p class="sobretitulo">Conhecimento que aproxima</p>
-                    <h2 id="titulo-artigos">Encontros</h2>
+                    <h2>Encontros</h2>
                 </div>
             </div>
-    
 
-
-            
-            <!-- Barra de Pesquisa e Publicação (2 opções de ordenação) -->
             <div class="controles-noticias" aria-label="Buscar e ordenar postagens">
                 <div class="barra-ferramentas-noticias">
                     <div class="campo-busca-noticias">
@@ -176,76 +161,43 @@
                                     </svg>
                                 </span>
                             </li>
+
+                            <li
+                                class="opcao-ordenacao"
+                                role="option"
+                                tabindex="-1"
+                                data-valor="encerrados"
+                                aria-selected="false"
+                            >
+                                <span class="opcao-ordenacao-icone" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </span>
+                                <span class="opcao-ordenacao-textos">
+                                    <strong>Histórico de encontros</strong>
+                                    <small>Eventos que já se encerraram</small>
+                                </span>
+                                <span class="opcao-ordenacao-check" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 6 9 17l-5-5"></path>
+                                    </svg>
+                                </span>
+                            </li>
                         </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-
-
-        <!--Alterações podem ser feitas a partir daqui-->
-        <div id="noticias-lista"></div>
-        <div id="secao-ultimas-noticias"></div>
-        <div id="mensagem-estado"></div>
-        <div id="paginacao-noticias"></div>
-        <div id=""></div>
-
-
-
-
-
-            
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
-
-
-
-
-
-
-
-
-
-
+        <section class="encontros-publicacoes" aria-label="Publicações de encontros">
+            <p id="mensagem-estado" class="mensagem-estado" role="status" aria-live="polite" hidden></p>
+            <div class="encontros-lista" id="encontros-lista"></div>
+        </section>
     </main>
-    
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <!-- ===== RODAPÉ (o melhor dos dois) ===== -->
     <footer class="rodape">
-
         <div class="rodape-topo">
             <div class="rodape-marca">
                 <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia" class="rodape-logo">
@@ -272,7 +224,6 @@
             <p class="direitos">&copy; 2026 Projeto BioHub &middot; Todos os Direitos Reservados</p>
             <a href="#inicio" class="voltar-topo">Voltar ao topo &uarr;</a>
         </div>
-
     </footer>
 </body>
-</html>
+</html> 

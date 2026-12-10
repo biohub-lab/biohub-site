@@ -49,10 +49,8 @@
 }
 
 .pagina_encontros {
-    padding: 4rem var(--margem-lateral ) 6rem;
+    padding: 4rem var(--margem-lateral) 1.75rem;
 }
-
-
 
 
 .cabecalho-secao {
@@ -80,3 +78,425 @@
     color: var(--roxo-escuro);
 }
 
+
+/* ---------- Publicações de Encontros ---------- */
+
+.encontros-publicacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    padding: 0.5rem var(--margem-lateral) 5rem;
+}
+
+.encontros-mes-cabecalho {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    margin-bottom: 1.5rem;
+}
+
+.encontros-mes-ano {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--texto-suave);
+    letter-spacing: 0.04em;
+}
+
+.encontros-mes-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--roxo-escuro);
+}
+
+.encontros-lista,
+.encontros-grupo-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.encontro-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.35rem 1.75rem 1.35rem 1.35rem;
+    background-color: var(--branco);
+    border: 1.5px solid rgba(52, 21, 57, 0.08);
+    border-radius: var(--raio-cartao);
+    box-shadow: 0 6px 20px rgba(52, 21, 57, 0.05);
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.encontro-card:hover,
+.encontro-card:focus-visible {
+    border-color: var(--verde-manguezal);
+    box-shadow: var(--sombra-cartao);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.encontro-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 82px;
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+    background-color: var(--nevoa-verde);
+    text-align: center;
+}
+
+.encontro-dia {
+    font-family: var(--fonte-titulo);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--verde-manguezal);
+}
+
+.encontro-mes {
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--verde-medio);
+}
+
+.encontro-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.encontro-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.encontro-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.encontro-badge-status {
+    background-color: #DFF3E8;
+    color: var(--verde-medio);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.encontro-badge-categoria {
+    background-color: var(--nevoa-lilas);
+    color: var(--roxo-medio);
+}
+
+.encontro-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--roxo-escuro);
+}
+
+.encontro-resumo {
+    font-size: 0.92rem;
+    color: var(--texto-suave);
+}
+
+.encontro-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.encontro-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.encontro-meta-item svg {
+    color: var(--verde-medio);
+    flex-shrink: 0;
+}
+
+.encontro-descricao-completa,
+.encontro-imagem {
+    display: none;
+}
+
+.encontro-seta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 88, 86, 0.2);
+    background-color: var(--branco);
+    color: var(--verde-manguezal);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.encontro-card:hover .encontro-seta,
+.encontro-card:focus-visible .encontro-seta {
+    background-color: var(--verde-manguezal);
+    border-color: var(--verde-manguezal);
+    color: var(--branco);
+    transform: translateX(2px);
+}
+
+/* ---------- Modal de Detalhes do Encontro ---------- */
+
+body.encontro-modal-aberto {
+    overflow: hidden;
+}
+
+.encontro-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background-color: rgba(52, 21, 57, 0.48);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.encontro-modal-backdrop[hidden] {
+    display: none;
+}
+
+.encontro-modal {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
+    padding: 2rem 2.25rem;
+    background-color: var(--branco);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(52, 21, 57, 0.28);
+    color: var(--texto-escuro);
+}
+
+.encontro-modal-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.encontro-modal-fechar-x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--lilas-acinzentado);
+    background-color: var(--branco);
+    color: var(--roxo-escuro);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.encontro-modal-fechar-x:hover,
+.encontro-modal-fechar-x:focus-visible {
+    background-color: var(--nevoa-lilas);
+    border-color: var(--roxo-medio);
+    outline: none;
+}
+
+.encontro-modal-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.45rem, 2.8vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--roxo-escuro);
+    margin-bottom: 0.6rem;
+}
+
+.encontro-modal-subtitulo {
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--verde-medio);
+    margin-bottom: 1.35rem;
+}
+
+.encontro-modal-grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.35rem;
+    border-radius: 16px;
+    background-color: var(--nevoa-lilas);
+}
+
+.encontro-modal-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.encontro-modal-rotulo {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--roxo-medio);
+}
+
+.encontro-modal-valor {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--texto-escuro);
+}
+
+.encontro-modal-imagem-wrap {
+    margin-bottom: 1.35rem;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--nevoa-lilas);
+}
+
+.encontro-modal-imagem {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+}
+
+.encontro-modal-descricao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--texto-suave);
+    margin-bottom: 1.75rem;
+}
+
+.encontro-modal-rodape {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+}
+
+.encontro-modal-btn-copiar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.25rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--verde-claro);
+    background-color: var(--nevoa-verde);
+    color: var(--verde-medio);
+    font-family: var(--fonte-principal);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.encontro-modal-btn-copiar:hover,
+.encontro-modal-btn-copiar:focus-visible {
+    background-color: #DFF3E8;
+    border-color: var(--verde-medio);
+    outline: none;
+}
+
+.encontro-modal-btn-fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    border: none;
+    background-color: var(--roxo-escuro);
+    color: var(--branco);
+    font-family: var(--fonte-principal);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.encontro-modal-btn-fechar:hover,
+.encontro-modal-btn-fechar:focus-visible {
+    background-color: var(--roxo-profundo);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+/* ---------- Responsividade ---------- */
+
+@media (max-width: 720px) {
+    .encontro-card {
+        grid-template-columns: auto 1fr;
+        gap: 1rem;
+        padding: 1.1rem;
+    }
+
+    .encontro-data {
+        min-width: 68px;
+        padding: 0.8rem 0.75rem;
+    }
+
+    .encontro-dia {
+        font-size: 1.65rem;
+    }
+
+    .encontro-seta {
+        display: none;
+    }
+
+    .encontro-modal {
+        padding: 1.4rem 1.25rem;
+        border-radius: 20px;
+    }
+
+    .encontro-modal-grade {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        padding: 1rem 1.1rem;
+    }
+
+    .encontro-modal-rodape {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .encontro-modal-btn-copiar,
+    .encontro-modal-btn-fechar {
+        justify-content: center;
+        width: 100%;
+    }
+}
