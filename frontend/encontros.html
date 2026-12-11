@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="BioHub: artigos científicos, notícias e encontros da Liga Acadêmica de Biotecnologia da UniALFA">
     <title>Encontros</title>
 
@@ -10,22 +10,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/encontros.css">
+    <link rel="stylesheet" href="css/barra-pesquisa.css">
+    <script src="js/main.js" defer></script>
     <script type="module" src="js/cards-encontros.js"></script>
     <script src="js/modal_encontros.js" defer></script>
     <script src="js/barra-pesquisa.js" defer></script>
-    <link rel="stylesheet" href="css/barra-pesquisa.css">
 </head>
 
 <body id="inicio">
 
-    <div class="faixa-superior">
-        <span class="ponto-verde" aria-hidden="true"></span>
-        <strong>BioHub</strong>
-        <span class="nome-faixa">Liga Acadêmica de Biotecnologia</span>
-    </div>
-
+    <!-- ===== CABEÇALHO DESKTOP ===== -->
     <header class="cabecalho">
         <a href="index.html" class="logo" aria-label="BioHub, ir para o início">
             <img src="img/Logo Oficial - BioHub.jpeg" alt="" class="logo-img">
@@ -43,6 +40,56 @@
 
         <a href="area-da-liga.html" class="botao-area-liga">Área da Liga &rarr;</a>
     </header>
+
+    <!-- ===== TOP APP BAR MOBILE ===== -->
+    <header class="app-bar-mobile">
+        <a href="index.html" class="app-bar-logo" aria-label="BioHub, ir para o início">
+            <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia">
+        </a>
+
+        <button
+            type="button"
+            class="btn-hamburguer"
+            id="btn-abrir-menu"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="drawer-navegacao">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- ===== GAVETA DE NAVEGAÇÃO LATERAL (Mobile Drawer) ===== -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="nav-drawer" id="drawer-navegacao" aria-label="Menu lateral" aria-hidden="true">
+        <div class="drawer-cabecalho">
+            <div class="drawer-marca">
+                <img src="img/Logo Oficial - BioHub.jpeg" alt="">
+                <div>
+                    <strong>BioHub</strong>
+                    <span>LAB · UniALFA</span>
+                </div>
+            </div>
+            <button type="button" class="drawer-fechar" id="btn-fechar-menu" aria-label="Fechar menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="drawer-links" aria-label="Navegação rápida">
+            <a href="index.html">Início</a>
+            <a href="artigos.html">Artigos</a>
+            <a href="noticias.html">Notícias</a>
+            <a href="encontros.html" aria-current="page">Encontros</a>
+            <a href="#rodape" class="drawer-link-interno">Conheça a Liga</a>
+        </nav>
+
+        <div class="drawer-rodape">
+            <a href="area-da-liga.html" class="botao-area-liga drawer-cta">Área da Liga &rarr;</a>
+        </div>
+    </aside>
 
     <main class="hero_encontros">
         <section class="pagina_encontros">
@@ -220,7 +267,7 @@
         </a>
     </nav>
 
-    <footer class="rodape">
+    <footer class="rodape" id="rodape">
         <div class="rodape-topo">
             <div class="rodape-marca">
                 <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia" class="rodape-logo">
