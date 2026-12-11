@@ -428,6 +428,7 @@
 /* Barra do usuário */
 .barra-usuario {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
@@ -1139,10 +1140,10 @@
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
     .area-liga {
-        padding: 1.5rem 1rem 3rem;
+        padding: 1.25rem 1rem 2.25rem;
     }
 
     .faixa-superior .nome-faixa {
@@ -1173,12 +1174,28 @@
         gap: 1.25rem;
     }
 
-    .usuario-matricula {
-        font-size: 0.82rem;
+    .barra-usuario {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.9rem;
+        padding: 1rem;
     }
 
-    .botao-sair {
-        padding: 0 1rem;
+    .barra-usuario .usuario-botoes {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .usuario-botoes .botao-sair {
+        flex: 1 1 auto;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.55rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .usuario-matricula {
+        font-size: 0.84rem;
     }
 
     .painel-cabecalho {
@@ -1279,6 +1296,7 @@
 .usuario-botoes {
     display: flex;
     flex-wrap: wrap;
+    flex-shrink: 0;
     justify-content: flex-end;
     gap: 0.6rem;
 }
