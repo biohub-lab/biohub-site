@@ -9,22 +9,82 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
     <title>Área da Liga - BioHub</title>
+    
 </head>
 <body>
-    <div class="topbar">
-        <span class="status-dot" aria-hidden="true"></span>
-        <strong>BioHub</strong>
-        <span class="topbar-description">Liga Acadêmica de Biotecnologia</span>
-    </div>
 
-    <header class="site-header">
-        <a class="brand" href="index.html" aria-label="BioHub">
-            <img src="img/logo-login.png" alt="" class="brand-logo">
-            <span class="brand-name">BioHub</span>
+
+    
+    <!-- ===== CABEÇALHO DESKTOP ===== -->
+    <header class="cabecalho">
+        <a href="index.html" class="logo" aria-label="BioHub, ir para o início">
+            <img src="img/Logo Oficial - BioHub.jpeg" alt="" class="logo-img">
+            <span class="logo-nome">BioHub</span>
         </a>
-        <span class="header-label">Área da Liga</span>
+
+        <nav class="menu" aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html" >Início</a></li>
+                <li><a href="noticias.html">Notícias</a></li>
+                <li><a href="artigos.html">Artigos</a></li>
+                <li><a href="encontros.html">Encontros</a></li>
+            </ul>
+        </nav>
+
+        <a href="area-da-liga.html" class="header-label">Área da Liga &rarr;</a>
     </header>
+    <!-- ===== TOP APP BAR MOBILE ===== -->
+    <header class="app-bar-mobile">
+        <a href="index.html" class="app-bar-logo" aria-label="BioHub, ir para o início">
+            <img src="img/Logo Oficial - BioHub.jpeg" alt="Logo da Liga Acadêmica de Biotecnologia">
+        </a>
+
+        <button
+            type="button"
+            class="btn-hamburguer"
+            id="btn-abrir-menu"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="drawer-navegacao">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- ===== GAVETA DE NAVEGAÇÃO LATERAL (Mobile Drawer) ===== -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="nav-drawer" id="drawer-navegacao" aria-label="Menu lateral" aria-hidden="true">
+        <div class="drawer-cabecalho">
+            <div class="drawer-marca">
+                <img src="img/Logo Oficial - BioHub.jpeg" alt="">
+                <div>
+                    <strong>BioHub</strong>
+                    <span>LAB · UniALFA</span>
+                </div>
+            </div>
+            <button type="button" class="drawer-fechar" id="btn-fechar-menu" aria-label="Fechar menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="drawer-links" aria-label="Navegação rápida">
+            <a href="index.html">Início</a>
+            <a href="artigos.html">Artigos</a>
+            <a href="noticias.html">Notícias</a>
+            <a href="encontros.html">Encontros</a>
+            <a href="index.html#rodape" class="drawer-link-interno">Conheça a Liga</a>
+        </nav>
+
+        <div class="drawer-rodape">
+            <a href="area-da-liga.html" class="botao-area-liga drawer-cta" aria-current="page">Área da Liga &rarr;</a>
+        </div>
+    </aside>
 
     <main class="login-page">
         <section class="login-card" aria-labelledby="login-title">
@@ -95,6 +155,31 @@
 
         <p class="demo-footer">BioHub <span aria-hidden="true">·</span> Liga Acadêmica de Biotecnologia</p>
     </main>
+
+    <!-- Barra de ícones mobile -->
+        <nav class="barra-navegacao-mobile" aria-label="Navegação principal móvel">
+            <a href="index.html" class="item-nav-mobile" >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5 10v10h14V10"/></svg>
+                <span>Início</span>
+            </a>
+            <a href="noticias.html" class="item-nav-mobile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                <span>Notícias</span>
+            </a>
+            <a href="artigos.html" class="item-nav-mobile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
+                <span>Artigos</span>
+            </a>
+            <a href="encontros.html" class="item-nav-mobile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+                <span>Encontros</span>
+            </a>
+            <a href="area-da-liga.html" class="item-nav-mobile" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 3.5-7 8-7s7 2 8 7"/></svg>
+                <span>Liga</span>
+            </a>
+        </nav>
+
 
     <script type="module" src="js/login.js"></script>
 </body>

@@ -1073,12 +1073,14 @@ a:focus-visible {
     display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     body:has(.barra-navegacao-mobile) {
-        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
     }
 
-    body:has(.barra-navegacao-mobile) .cabecalho {
+    body:has(.barra-navegacao-mobile) .cabecalho,
+    body:has(.app-bar-mobile) .faixa-superior,
+    body:has(.app-bar-mobile) .cabecalho {
         display: none;
     }
 
@@ -1193,246 +1195,593 @@ a:focus-visible {
 }
 
 
-/* Elementos exclusivos do mobile na aba Início (ocultos no desktop) */
-.botao-menu-mobile,
-.menu-dropdown-mobile,
-.hero-marca-mobile {
+/* ==========================================================
+   HOME REFATORADA (Mobile + Desktop)
+   Mantém o degradê suave roxo/lilás para branco em ambos
+   ========================================================== */
+
+.home-page {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(207, 210, 255, 0.55) 0%,
+            rgba(233, 215, 250, 0.38) 320px,
+            rgba(241, 238, 248, 0.6) 640px,
+            #FFFFFF 1050px
+        ),
+        var(--fundo-pagina);
+    background-repeat: no-repeat;
+}
+
+.home-page main {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top App Bar & Drawer: ocultos no Desktop */
+.app-bar-mobile,
+.nav-drawer,
+.drawer-backdrop {
     display: none;
 }
 
+/* ---------- Hero Home (Identidade + Feature DNA Card) ---------- */
+
+.hero-home {
+    padding: 2.25rem var(--margem-lateral) 1.5rem;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.hero-identidade {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 2.25rem 2.5rem;
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(219, 184, 227, 0.55);
+    border-radius: 26px;
+    box-shadow: 0 12px 30px rgba(52, 21, 57, 0.08);
+}
+
+.hero-titulo-marca {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.4rem, 4.2vw, 3.35rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--roxo-escuro);
+}
+
+.hero-subtitulo {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--texto-escuro);
+}
+
+.hero-frase {
+    font-size: 0.98rem;
+    color: var(--texto-suave);
+}
+
+/* Gradient Feature Card com dupla hélice de DNA */
+.feature-dna-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem 1.75rem 2rem 2.25rem;
+    overflow: hidden;
+    border: 1px solid rgba(185, 226, 214, 0.25);
+    border-radius: 26px;
+    background: var(--gradiente-card);
+    box-shadow: var(--sombra-destaque);
+    color: var(--branco);
+}
+
+.feature-dna-conteudo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    max-width: 17.5rem;
+}
+
+.feature-dna-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1.18;
+    color: var(--branco);
+}
+
+.feature-dna-subtitulo {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.btn-pill-branco {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+    padding: 0.78rem 1.5rem;
+    border-radius: 999px;
+    background-color: var(--branco);
+    color: #0B4F3F;
+    font-size: 0.95rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-pill-branco:hover {
+    background-color: var(--verde-gelo);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+}
+
+.feature-dna-card a:focus-visible {
+    outline-color: var(--branco);
+}
+
+.feature-dna-arte {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dna-ilustracao {
+    width: 96px;
+    height: 184px;
+}
+
+/* ---------- Grade de Navegação Rápida (1x4 Desktop / 2x2 Mobile) ---------- */
+
+.acoes-rapidas {
+    padding: 1rem var(--margem-lateral) 2rem;
+}
+
+.acoes-titulo {
+    margin-bottom: 1rem;
+    font-family: var(--fonte-principal);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--texto-escuro);
+}
+
+.acoes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+}
+
+.acao-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 1.3rem 1.35rem;
+    background-color: var(--branco);
+    border: 1px solid var(--lilas-suave);
+    border-radius: var(--raio-cartao);
+    box-shadow: 0 6px 18px rgba(52, 21, 57, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.acao-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--lilas-etiqueta);
+    box-shadow: var(--sombra-cartao);
+}
+
+.acao-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0.4rem;
+    border-radius: 12px;
+}
+
+.acao-badge svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.badge-verde {
+    background-color: #E2F3EA;
+    color: var(--verde-manguezal);
+}
+
+.badge-lilas {
+    background-color: #F2E7FA;
+    color: var(--roxo-medio);
+}
+
+.acao-card-titulo {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--texto-escuro);
+    line-height: 1.25;
+}
+
+.acao-card-subtitulo {
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+}
+
+/* Na Home refatorada, a barra de números fica logo abaixo da grade 1x4 */
+.home-page .estatisticas {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* Placeholder de encontros quando vazio ou em modo compacto */
+.encontros-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--branco);
+    border: 1px solid var(--lilas-suave);
+    border-radius: var(--raio-cartao);
+    box-shadow: 0 6px 18px rgba(52, 21, 57, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.encontros-placeholder:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-cartao);
+}
+
+.encontros-placeholder-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.encontros-placeholder-texto strong {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--texto-escuro);
+}
+
+.encontros-placeholder-texto span {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+}
+
+.encontros-placeholder-seta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--lilas-etiqueta);
+    color: var(--roxo-medio);
+    font-size: 1rem;
+}
+
+/* Ordem padrão Desktop: Hero -> Ações -> Estatísticas -> Notícias -> Encontros */
+.home-page .hero-home { order: 1; }
+.home-page .acoes-rapidas { order: 2; }
+.home-page .estatisticas { order: 3; }
+.home-page .noticias { order: 4; }
+.home-page .encontros { order: 5; }
+
+/* ---------- Tablet intermediário (769px–960px) ---------- */
+@media (max-width: 960px) and (min-width: 769px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- Versão Mobile Home (<= 768px) ---------- */
 @media (max-width: 768px) {
-    .pagina-inicio .faixa-superior {
+    .home-page {
+        padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .home-page .faixa-superior,
+    .home-page .cabecalho {
         display: none;
     }
 
-    .pagina-inicio:has(.barra-navegacao-mobile) .cabecalho,
-    .pagina-inicio .cabecalho {
+    /* Top App Bar Mobile */
+    .app-bar-mobile {
+        position: sticky;
+        top: 0;
+        z-index: 150;
         display: flex;
-        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.55rem 1rem;
+        padding: 0.65rem 1.1rem;
+        background-color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(219, 184, 227, 0.45);
     }
 
-    .pagina-inicio .logo {
-        gap: 0.6rem;
-        min-width: 0;
+    .app-bar-logo img {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid var(--lilas-suave);
     }
 
-    .pagina-inicio .logo-img {
-        width: 40px;
-        height: 40px;
-        flex-shrink: 0;
-    }
-
-    .pagina-inicio .logo-nome {
-        font-size: 1.25rem;
-        white-space: nowrap;
-    }
-
-    .pagina-inicio .menu,
-    .pagina-inicio .botao-area-liga {
-        display: none;
-    }
-
-    .pagina-inicio .botao-menu-mobile {
+    .btn-hamburguer {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        flex-shrink: 0;
         width: 44px;
         height: 44px;
-        border: 1.5px solid var(--lilas-suave);
+        border: 0;
         border-radius: 12px;
-        background-color: var(--branco);
-        color: var(--roxo-escuro);
+        background: transparent;
+        color: var(--texto-escuro);
         cursor: pointer;
-        transition: background-color 0.2s ease, border-color 0.2s ease;
+        transition: background-color 0.2s ease;
     }
 
-    .pagina-inicio .botao-menu-mobile:hover,
-    .pagina-inicio .botao-menu-mobile:focus-visible {
+    .btn-hamburguer:hover,
+    .btn-hamburguer:focus-visible {
         background-color: var(--nevoa-lilas);
-        border-color: var(--roxo-medio);
-        outline: none;
     }
 
-    .pagina-inicio .botao-menu-mobile .icone-fechar,
-    .pagina-inicio .botao-menu-mobile[aria-expanded="true"] .icone-hamburguer {
-        display: none;
+    .btn-hamburguer svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.1;
+        stroke-linecap: round;
     }
 
-    .pagina-inicio .botao-menu-mobile[aria-expanded="true"] .icone-fechar {
+    /* Navigation Drawer Lateral */
+    .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 290;
+        background-color: rgba(26, 32, 44, 0.45);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.visivel {
         display: block;
+        opacity: 1;
     }
 
-    .pagina-inicio .menu-dropdown-mobile {
-        position: absolute;
-        top: calc(100% + 0.45rem);
-        right: 1rem;
-        z-index: 250;
+    .nav-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 300;
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
-        width: min(270px, calc(100vw - 2rem));
-        padding: 0.55rem;
-        border: 1px solid var(--lilas-suave);
-        border-radius: 18px;
+        width: min(82vw, 310px);
+        padding: 1.25rem;
         background-color: var(--branco);
-        box-shadow: 0 16px 34px rgba(52, 21, 57, 0.16);
+        box-shadow: -12px 0 32px rgba(52, 21, 57, 0.18);
+        transform: translateX(100%);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .pagina-inicio .menu-dropdown-mobile[hidden] {
-        display: none;
+    .nav-drawer.aberto {
+        transform: translateX(0);
     }
 
-    .pagina-inicio .menu-dropdown-mobile a {
+    .drawer-cabecalho {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--lilas-suave);
+    }
+
+    .drawer-marca {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .drawer-marca img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .drawer-marca strong {
         display: block;
-        padding: 0.65rem 0.9rem;
-        border-radius: 12px;
-        font-size: 0.95rem;
-        font-weight: 500;
+        font-family: var(--fonte-titulo);
+        font-size: 1.15rem;
+        color: var(--roxo-escuro);
+        line-height: 1.1;
+    }
+
+    .drawer-marca span {
+        font-size: 0.75rem;
+        color: var(--texto-suave);
+    }
+
+    .drawer-fechar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--nevoa-lilas);
+        color: var(--roxo-escuro);
+        cursor: pointer;
+    }
+
+    .drawer-fechar svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+    }
+
+    .drawer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding: 1.25rem 0;
+    }
+
+    .drawer-links a {
+        padding: 0.85rem 1rem;
+        border-radius: 14px;
+        font-size: 1rem;
+        font-weight: 600;
         color: var(--texto-escuro);
         transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    .pagina-inicio .menu-dropdown-mobile a:hover {
+    .drawer-links a[aria-current="page"] {
+        background-color: var(--nevoa-verde);
+        color: var(--verde-manguezal);
+    }
+
+    .drawer-links a:hover {
         background-color: var(--nevoa-lilas);
         color: var(--roxo-escuro);
     }
 
-    .pagina-inicio .menu-dropdown-mobile a[aria-current="page"] {
-        background-color: var(--nevoa-verde);
-        color: var(--verde-manguezal);
-        font-weight: 600;
+    .drawer-rodape {
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid var(--lilas-suave);
     }
 
-    .pagina-inicio .menu-dropdown-mobile .dropdown-area-liga {
-        margin-top: 0.25rem;
-        background-color: var(--verde-manguezal);
-        color: var(--branco);
-        font-weight: 600;
-        text-align: center;
-    }
-
-    .pagina-inicio .menu-dropdown-mobile .dropdown-area-liga:hover {
-        background-color: var(--verde-medio);
-        color: var(--branco);
-    }
-
-    /* Hero full-width claro e centralizado para caber acima da bottom navigation */
-    .pagina-inicio .hero {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: calc(100svh - 62px);
-        padding: 1.25rem 1.25rem 1.5rem;
-        background:
-            radial-gradient(circle at 15% 15%, rgba(184, 216, 192, 0.5), transparent 55%),
-            radial-gradient(circle at 85% 20%, rgba(233, 215, 250, 0.68), transparent 55%),
-            linear-gradient(180deg, var(--branco) 0%, var(--nevoa-verde) 52%, var(--fundo-pagina) 100%);
-    }
-
-    .pagina-inicio .hero-card {
+    .drawer-cta {
         display: block;
         width: 100%;
-        min-height: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-    }
-
-    .pagina-inicio .hero-card a:focus-visible {
-        outline-color: var(--roxo-medio);
-    }
-
-    .pagina-inicio .hero-conteudo {
-        align-items: center;
         text-align: center;
-        gap: 0.75rem;
-        padding: 0;
-        color: var(--texto-escuro);
     }
 
-    .pagina-inicio .hero-marca,
-    .pagina-inicio .hero-imagem,
-    .pagina-inicio .hero-botao.secundario {
+    /* Ordem Mobile conforme wireframe: Hero -> DNA -> Grid 2x2 -> Próximos encontros -> Estatísticas -> Notícias */
+    .home-page .hero-home { order: 1; padding: 1rem 1rem 0.9rem; }
+    .home-page .acoes-rapidas { order: 2; padding: 0.5rem 1rem 1rem; }
+    .home-page .encontros { order: 3; padding: 0.5rem 1rem 1.25rem; background: transparent; }
+    .home-page .estatisticas { order: 4; padding: 0 1rem; margin: 0.5rem 0 1.25rem; }
+    .home-page .noticias { order: 5; padding: 1.5rem 1rem 2.5rem; }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .hero-identidade {
+        padding: 1.5rem 1.4rem;
+        border-radius: 22px;
+    }
+
+    .hero-titulo-marca {
+        font-size: 2.55rem;
+    }
+
+    .hero-subtitulo {
+        font-size: 1rem;
+    }
+
+    .hero-frase {
+        font-size: 0.92rem;
+    }
+
+    .feature-dna-card {
+        padding: 1.45rem 1rem 1.45rem 1.35rem;
+        border-radius: 22px;
+    }
+
+    .feature-dna-titulo {
+        font-size: 1.35rem;
+    }
+
+    .feature-dna-subtitulo {
+        font-size: 0.88rem;
+    }
+
+    .btn-pill-branco {
+        padding: 0.7rem 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    .dna-ilustracao {
+        width: 80px;
+        height: 156px;
+    }
+
+    /* Grade 2x2 no Mobile */
+    .acoes-titulo {
+        font-size: 1.05rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .acoes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .acao-card {
+        padding: 1rem 0.95rem;
+        border-radius: 18px;
+    }
+
+    .acao-badge {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 0.35rem;
+    }
+
+    .acao-card-titulo {
+        font-size: 0.98rem;
+    }
+
+    .acao-card-subtitulo {
+        font-size: 0.8rem;
+    }
+
+    /* Próximos encontros: card horizontal compacto logo abaixo da grade 2x2 */
+    .home-page .encontros-intro {
         display: none;
     }
 
-    .pagina-inicio .hero-categoria {
-        padding: 0.3rem 0.85rem;
-        border: 1px solid rgba(0, 88, 86, 0.18);
-        border-radius: 999px;
-        background-color: rgba(255, 255, 255, 0.85);
-        font-size: 0.72rem;
-        letter-spacing: 0.03em;
-        text-transform: none;
-        color: var(--verde-manguezal);
-    }
-
-    .pagina-inicio .hero-marca-mobile {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.15rem;
-    }
-
-    .pagina-inicio .hero-marca-nome {
-        font-family: var(--fonte-titulo);
-        font-size: clamp(2.5rem, 11vw, 3.25rem);
-        font-weight: 600;
-        line-height: 1;
-        letter-spacing: -0.03em;
-        color: var(--roxo-escuro);
-    }
-
-    .pagina-inicio .hero-marca-sigla {
-        font-size: 0.9rem;
-        font-weight: 700;
-        letter-spacing: 0.28em;
-        color: var(--verde-manguezal);
-    }
-
-    .pagina-inicio .titulo-principal {
-        font-size: clamp(1.15rem, 4.6vw, 1.4rem);
-        line-height: 1.3;
-        color: var(--roxo-escuro);
-    }
-
-    .pagina-inicio .titulo-principal em {
-        display: inline;
-        color: var(--roxo-medio);
-    }
-
-    .pagina-inicio .hero-descricao {
-        max-width: 34ch;
-        font-size: 0.92rem;
-        line-height: 1.5;
-        color: var(--texto-suave);
-    }
-
-    .pagina-inicio .hero-botoes {
-        flex-direction: row;
-        justify-content: center;
-        width: auto;
-        margin-top: 0.25rem;
-    }
-
-    .pagina-inicio .hero-botao {
-        min-height: 46px;
-        padding: 0.85rem 1.8rem;
-        border-radius: 999px;
-        background: var(--botao-verde);
-        color: var(--branco);
-        box-shadow: 0 10px 22px rgba(0, 88, 86, 0.22);
-    }
-}
-
-@media (max-width: 600px) {
-    .pagina-inicio .hero {
-        min-height: calc(100svh - 62px - 74px);
+    .home-page .encontros-layout {
+        grid-template-columns: 1fr;
     }
 }
